@@ -84,7 +84,7 @@ All content is managed cleanly in local JavaScript files so you can replace demo
 
 ## Important Note on Forms
 
-- **Contact & Appointment Forms (`contact.html`, `appointment.html`):** Perform client-side validation and generate frontend confirmation previews with direct WhatsApp links (`+967 785 712 799`). No data is stored or transmitted to a backend database.
+- **Contact & Appointment Forms (`contact.html`, `appointment.html`):** Perform client-side validation and generate frontend confirmation previews with direct WhatsApp links (`+967 781 010 451`). No data is stored or transmitted to a backend database.
 
 ---
 
@@ -99,5 +99,3 @@ All content is managed cleanly in local JavaScript files so you can replace demo
 - **SEO:** `theme-color` on all pages and `MedicalBusiness` JSON-LD structured data on the homepage.
 - **Print styles** for clean printouts of packages and pages.
 - Removed macOS junk (`.DS_Store`, `__MACOSX`).
-
-> **Please verify before launch:** the contact e-mail is currently `ammar@yemanlab.com` (spelled "yemanlab"). If the real domain is `yemenlab.com`, update it in `js/translations.js`, `js/navigation.js`, `contact.html` and the JSON-LD block in `index.html`.
