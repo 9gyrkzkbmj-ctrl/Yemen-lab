@@ -14,8 +14,8 @@
       'brand.arabicSubtitle': 'Yemen Lab for Medical Diagnostics',
       'brand.tagline': 'It is about Family.',
       'brand.address': 'Alsafia St., Sana\'a, Yemen',
-      'brand.phone': '+967 785 712 799',
-      'brand.email': 'ammar@yemanlab.com',
+      'brand.phone': '+967 781 010 451',
+      'brand.email': 'info@yemenlab.net',
       'brand.hours': 'Sat – Thu: 7:30 AM – 9:00 PM | Fri: Emergency & Pre-booked',
 
       'nav.home': 'Home',
@@ -226,7 +226,7 @@
 
       'appt.heroTitle': 'Request an Appointment',
       'appt.heroDesc': 'Schedule a lab visit or request home sample collection in Sana\'a in a few simple steps.',
-      'appt.notice': 'WhatsApp Appointment Handoff: Completing this form builds a ready-to-send WhatsApp draft from your details and opens WhatsApp (+967 785 712 799) when you confirm—no data is sent through a backend server.',
+      'appt.notice': 'WhatsApp Appointment Handoff: Completing this form builds a ready-to-send WhatsApp draft from your details and opens WhatsApp (+967 777 710 071) when you confirm—no data is sent through a backend server.',
       'appt.serviceType': 'Service Type',
       'appt.serviceLab': 'In-Lab Diagnostic Visit',
       'appt.serviceHome': 'Home Sample Collection',
@@ -254,8 +254,8 @@
       'brand.arabicSubtitle': 'يمن لاب للتحاليل الطبية',
       'brand.tagline': 'الأمر يتعلق بالعائلة.',
       'brand.address': 'شارع الصافية، صنعاء، اليمن',
-      'brand.phone': '+967 785 712 799',
-      'brand.email': 'ammar@yemanlab.com',
+      'brand.phone': '+967 781 010 451',
+      'brand.email': 'info@yemenlab.net',
       'brand.hours': 'السبت – الخميس: 7:30 صباحاً – 9:00 مساءً | الجمعة: للحالات الطارئة والحجز المسبق',
 
       'nav.home': 'الرئيسية',
@@ -466,7 +466,7 @@
 
       'appt.heroTitle': 'طلب حجز موعد',
       'appt.heroDesc': 'احجز زيارة للمختبر أو اطلب خدمة السحب المنزلي في صنعاء بخطوات سريعة وواضحة.',
-      'appt.notice': 'إرسال الحجز عبر واتساب: عند تعبئة هذا النموذج يتم تجهيز مسودة رسالة واتساب من بياناتك وفتح واتساب (+967 785 712 799) عند تأكيد الموعد دون إرسال البيانات عبر خادم خارجي.',
+      'appt.notice': 'إرسال الحجز عبر واتساب: عند تعبئة هذا النموذج يتم تجهيز مسودة رسالة واتساب من بياناتك وفتح واتساب (+967 777 710 071) عند تأكيد الموعد دون إرسال البيانات عبر خادم خارجي.',
       'appt.serviceType': 'نوع الخدمة',
       'appt.serviceLab': 'زيارة المختبر للفحص',
       'appt.serviceHome': 'خدمة السحب المنزلي',
@@ -560,7 +560,7 @@
     } catch (e) {
       // ignore window.name errors
     }
-    currentLang = 'en';
+    currentLang = 'ar';
     return currentLang;
   }
 

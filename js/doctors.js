@@ -1,137 +1,257 @@
 /**
- * Yemen Lab — Doctors Directory Data & Renderers
- * NOTE: Profiles below use clearly labeled demonstration/placeholder roles
- * so no unverified physicians or qualifications are fabricated.
+ * Yemen Lab — Medical Specialists & Consultants Directory
  */
 (function (global) {
   'use strict';
 
   var DOCTORS = [
     {
-      id: 'hematology-lead',
-      initials: 'HL',
-      departmentId: 'hematology',
-      specialization: { en: 'Hematology & Coagulation', ar: 'أمراض الدم والتجلط' },
-      name: { en: 'Hematology Section Lead (Sample Profile)', ar: 'رئيس قسم أمراض الدم (ملف نموذجي)' },
-      title: { en: 'Placeholder Specialist Role • Verify Credentials', ar: 'دور تخصصي نموذجي • بانتظار اعتماد البيانات' },
-      shortBio: {
-        en: 'Oversees blood morphology evaluation, coagulation quality checks, and specialized hematology reporting.',
-        ar: 'يشرف على تقييم مورفولوجيا الدم ومراجعة جودة فحوصات التجلط وإعداد تقارير أمراض الدم.'
-      },
-      fullBio: {
-        en: 'This demonstration profile represents the Hematology Leadership position at Yemen Lab. Update js/doctors.js with the confirmed specialist\'s official name, academic degrees, and clinic schedule.',
-        ar: 'يمثل هذا الملف النموذجي منصب قيادة قسم أمراض الدم في يمن لاب. يمكن تحديث ملف js/doctors.js بالاسم الرسمي والمؤهلات المعتمدة ومواعيد التواجد.'
-      },
-      focusAreas: {
-        en: ['Peripheral Blood Smear Interpretation', 'Anemia & Hemoglobinopathy Screening', 'Coagulation & Bleeding Profiles'],
-        ar: ['تفسير لطاخة الدم المحيطية', 'فحوصات فقر الدم واضطرابات الهيموغلوبين', 'ملفات التجلط والنزف']
-      },
-      availability: { en: 'Sat – Thu | 8:30 AM – 2:30 PM (Placeholder)', ar: 'السبت – الخميس | 8:30 ص – 2:30 م (نموذجي)' }
-    },
-    {
-      id: 'chemistry-specialist',
-      initials: 'CC',
+      id: 'akram-al-hajj',
+      initials: 'أ.ح',
       departmentId: 'clinical-chemistry',
-      specialization: { en: 'Clinical Chemistry', ar: 'الكيمياء السريرية' },
-      name: { en: 'Clinical Chemistry Specialist (Sample Profile)', ar: 'أخصائي الكيمياء السريرية (ملف نموذجي)' },
-      title: { en: 'Placeholder Specialist Role • Verify Credentials', ar: 'دور تخصصي نموذجي • بانتظار اعتماد البيانات' },
+      badge: { en: 'Senior Consultant', ar: 'استشاري أول' },
+      specialization: {
+        en: 'Internal Medicine, Hepatology & Rheumatology',
+        ar: 'أمراض الباطنة والروماتيزم وأمراض الكبد'
+      },
+      name: {
+        en: 'Prof. Dr. Akram Yahya Saleh Al-Hajj',
+        ar: 'أ.د / أكرم يحيى صالح الحاج'
+      },
+      title: {
+        en: 'Senior Consultant • Assistant Professor (Sana\'a & 21 September Universities) • EASL & APASL Member',
+        ar: 'استشاري أول أمراض الباطنة والروماتيزم • أستاذ مساعد بكلية الطب (جامعة صنعاء و21 سبتمبر)'
+      },
       shortBio: {
-        en: 'Guides automated metabolic, hepatic, renal, and lipid calibration and daily quality verification.',
-        ar: 'يتابع معايرة أجهزة التحاليل الأيضية ووظائف الكبد والكلى والدهون والتحقق اليومي من الجودة.'
+        en: 'Senior Consultant in Internal Medicine & Rheumatology, Arab & Yemeni Board Supervisor in Internal Medicine & Gastroenterology, and member of EASL & APASL.',
+        ar: 'استشاري أول أمراض الباطنة والروماتيزم، مشرف على البورد العربي واليمني في الباطنة والجهاز الهضمي، وعضو الجمعية الأوروبية (EASL) والآسيوية (APASL) لأمراض الكبد.'
       },
       fullBio: {
-        en: 'Representative profile for Yemen Lab\'s Clinical Chemistry specialist role, supporting routine metabolic panels and chronic health monitoring.',
-        ar: 'ملف تعريفي نموذجي لدور أخصائي الكيمياء السريرية في يمن لاب لمتابعة الفحوصات الكيميائية الحيوية ومراقبة الأمراض المزمنة.'
+        en: 'Prof. Dr. Akram Yahya Saleh Al-Hajj is a Senior Consultant in Internal Medicine and Rheumatology. He serves as Assistant Professor at the Faculties of Medicine of Sana\'a University and 21 September University, and Supervisor for the Arab and Yemeni Boards in Internal Medicine and Gastroenterology. He is an active member of the European Association for the Study of the Liver (EASL), the Asian Pacific Association for the Study of the Liver (APASL), and the Yemeni Society for Liver Diseases & Research.',
+        ar: 'أ.د / أكرم يحيى صالح الحاج استشاري أول أمراض الباطنة والروماتيزم، وأستاذ مساعد بكلية الطب في جامعة صنعاء وجامعة 21 سبتمبر، ومشرف على البورد العربي واليمني في الباطنة والجهاز الهضمي. عضو الجمعية الأوروبية لأمراض الكبد وأبحاثه (EASL)، وعضو الجمعية الآسيوية لأمراض الكبد (APASL)، وعضو الجمعية اليمنية لأمراض الكبد وأبحاثه.'
       },
       focusAreas: {
-        en: ['Automated Analyzer Calibration', 'Glycemic & Lipid Profiling', 'Renal & Hepatic Biomarkers'],
-        ar: ['معايرة أجهزة التحليل الآلي', 'مؤشرات السكر والدهون', 'مؤشرات وظائف الكلى والكبد']
+        en: [
+          'Viral and chronic hepatitis, fatty liver, liver cirrhosis, and elevated liver enzymes',
+          'Gastrointestinal disorders: gastric ulcers, gastritis, GERD, irritable bowel syndrome (IBS), and colitis',
+          'Internal medicine and rheumatology clinical consultations'
+        ],
+        ar: [
+          'أمراض التهابات الكبد الفيروسية والمزمنة، الكبد الدهني، تليف الكبد، وارتفاع إنزيمات الكبد',
+          'مشاكل الجهاز الهضمي: قرحة والتهابات المعدة، ارتجاع المريء، القولون العصبي، والتهابات الأمعاء',
+          'استشارات أمراض الباطنة والروماتيزم'
+        ]
       },
-      availability: { en: 'Sat – Thu | 9:00 AM – 4:00 PM (Placeholder)', ar: 'السبت – الخميس | 9:00 ص – 4:00 م (نموذجي)' }
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
     },
     {
-      id: 'microbiology-lead',
-      initials: 'MB',
-      departmentId: 'microbiology',
-      specialization: { en: 'Medical Microbiology', ar: 'الأحياء الدقيقة الطبية' },
-      name: { en: 'Microbiology Specialist (Sample Profile)', ar: 'أخصائي الأحياء الدقيقة (ملف نموذجي)' },
-      title: { en: 'Placeholder Specialist Role • Verify Credentials', ar: 'دور تخصصي نموذجي • بانتظار اعتماد البيانات' },
+      id: 'ashjan-al-wazir',
+      initials: 'أ.و',
+      departmentId: 'hormonal-testing',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Internal Medicine, Endocrinology & Diabetes',
+        ar: 'الباطنة العامة والغدد الصماء والسكري'
+      },
+      name: {
+        en: 'Dr. Ashjan Hassan Ali Al-Wazir',
+        ar: 'د / أشجان حسن علي الوزير'
+      },
+      title: {
+        en: 'Consultant in Internal Medicine • Arab Board Fellow in Endocrinology & Diabetes',
+        ar: 'استشاري أمراض الباطنة العامة والغدد الصماء والسكري • الزمالة العربية'
+      },
       shortBio: {
-        en: 'Leads bacterial culture interpretation, antimicrobial susceptibility reporting, and biosafety.',
-        ar: 'يشرف على تفسير نتائج المزارع البكتيرية واختبارات حساسية المضادات ومعايير السلامة الحيوية.'
+        en: 'Consultant in General Internal Medicine, Endocrinology, and Diabetes holding the Arab Board Fellowship in Endocrinology and Diabetes.',
+        ar: 'استشاري أمراض الباطنة العامة والغدد الصماء والسكري، حاصلة على الزمالة العربية في اختصاص الغدد الصماء والسكري.'
       },
       fullBio: {
-        en: 'Representative profile illustrating the Microbiology Division oversight role at Yemen Lab, focused on accurate pathogen isolation and sensitivity guidance.',
-        ar: 'ملف نموذجي يوضح دور الإشراف على قسم الأحياء الدقيقة في يمن لاب مع التركيز على دقة العزل البكتيري واختبارات الحساسية.'
+        en: 'Dr. Ashjan Hassan Ali Al-Wazir is a Consultant in General Internal Medicine, Endocrinology, and Diabetes, holding the Arab Board Fellowship in Endocrinology and Diabetes. She provides specialized clinical care for adult endocrine disorders, thyroid diseases, diabetes management, and hormone replacement therapy.',
+        ar: 'د / أشجان حسن علي الوزير استشاري أمراض الباطنة العامة والغدد الصماء والسكري، وحاصلة على الزمالة العربية في اختصاص الغدد الصماء والسكري، وتقدم الرعاية الطبية المتخصصة لحالات الباطنة والغدد الصماء والسكري لدى البالغين.'
       },
       focusAreas: {
-        en: ['Culture & Sensitivity Workflows', 'Infection Control & Biosafety', 'Diagnostic Bacteriology'],
-        ar: ['مسارات المزارع والحساسية', 'مكافحة العدوى والسلامة الحيوية', 'تشخيص البكتيريا السريري']
+        en: [
+          'General internal medicine, endocrinology, and diabetes in adults',
+          'Thyroid gland diseases and hormonal evaluation',
+          'Diabetes management and hormone replacement therapy'
+        ],
+        ar: [
+          'حالات باطنية عامة، وغدد صماء وسكري لدى البالغين',
+          'أمراض الغدة الدرقية',
+          'علاج السكري، والعلاج ببدائل الهرمونات'
+        ]
       },
-      availability: { en: 'Sat – Thu | 8:00 AM – 3:00 PM (Placeholder)', ar: 'السبت – الخميس | 8:00 ص – 3:00 م (نموذجي)' }
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
     },
     {
-      id: 'immunology-hormones',
-      initials: 'IH',
-      departmentId: 'immunology',
-      specialization: { en: 'Immunology & Endocrinology', ar: 'المناعة والهرمونات' },
-      name: { en: 'Immunology & Hormones Specialist (Sample Profile)', ar: 'أخصائي المناعة والهرمونات (ملف نموذجي)' },
-      title: { en: 'Placeholder Specialist Role • Verify Credentials', ar: 'دور تخصصي نموذجي • بانتظار اعتماد البيانات' },
+      id: 'mohammed-aqlan',
+      initials: 'م.ع',
+      departmentId: 'hematology',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Pediatrics, Neonatology & Pediatric Hematology',
+        ar: 'طب الأطفال وحديثي الولادة وأمراض الدم والأورام'
+      },
+      name: {
+        en: 'Dr. Mohammed Abdo Ali Aqlan',
+        ar: 'د / محمد عبده علي عقلان'
+      },
+      title: {
+        en: 'Consultant Pediatrician, Neonatologist & Pediatric Hematologist/Oncologist',
+        ar: 'استشاري طب الأطفال وحديثي الولادة وأمراض الدم والأورام لدى الأطفال'
+      },
       shortBio: {
-        en: 'Supports autoimmune, allergy, thyroid, and reproductive endocrine diagnostic interpretation.',
-        ar: 'يدعم تفسير فحوصات المناعة الذاتية والحساسية والغدة الدرقية وهرمونات الخصوبة.'
+        en: 'Consultant in Pediatrics, Neonatology, and Pediatric Hematology & Oncology caring for premature infants, childhood blood disorders, allergies, and pediatric diseases.',
+        ar: 'استشاري طب الأطفال وحديثي الولادة، واستشاري أمراض الدم والأورام لدى الأطفال، يتابع حالات الخدج والأطفال الشاملة.'
       },
       fullBio: {
-        en: 'Demonstration profile for Yemen Lab\'s Immunology and Endocrine diagnostics specialist. Replace with confirmed staff details before production launch.',
-        ar: 'ملف توضيحي لدور أخصائي المناعة والغدد الصماء في يمن لاب، جاهز للتحديث ببيانات الكادر المعتمد قبل الإطلاق الرسمي.'
+        en: 'Dr. Mohammed Abdo Ali Aqlan is a Consultant in Pediatrics, Neonatology, and Pediatric Hematology and Oncology. He manages premature and newborn follow-up, pediatric anemia and blood disorders, milk allergy and asthma, neurological, gastrointestinal, endocrine and nutritional conditions, pediatric hepatitis, and respiratory or infectious illnesses in children.',
+        ar: 'د / محمد عبده علي عقلان استشاري طب الأطفال وحديثي الولادة واستشاري أمراض الدم والأورام لدى الأطفال، يغطي طيفاً واسعاً من حالات الأطفال الخدج وحديثي الولادة وأمراض الدم والمناعة والجهاز العصبي والتنفسي والهضمي.'
       },
       focusAreas: {
-        en: ['Thyroid & Reproductive Hormones', 'Autoimmune Serology Panels', 'Allergy & Inflammatory Biomarkers'],
-        ar: ['هرمونات الغدة الدرقية والخصوبة', 'أمصال المناعة الذاتية', 'مؤشرات الحساسية والالتهاب']
+        en: [
+          'Follow-up of premature infants and newborns',
+          'Pediatric hematology, anemia, and childhood oncology',
+          'Allergies, immunology, cow\'s milk allergy, and asthma',
+          'Pediatric neurological, gastrointestinal, endocrine disorders, and malnutrition',
+          'Diagnosis and treatment of hepatitis in children',
+          'Management of cerebral atrophy, epilepsy, chest infections, bronchitis, meningitis, and neonatal sepsis'
+        ],
+        ar: [
+          'متابعة حالات الأطفال الخدج وحديثي الولادة',
+          'أمراض دم الأطفال والأنيميا والأورام',
+          'الحساسية والمناعة وحساسية الألبان والربو',
+          'أمراض الجهاز العصبي والهضمي، والغدد الصماء، وسوء التغذية',
+          'تشخيص ومعالجة التهاب الكبد عند الأطفال',
+          'معالجة أمراض الجهاز العصبي وضمور الدماغ والصرع، والتهابات الصدر والشعب الهوائية والسحايا وإنتان المواليد'
+        ]
       },
-      availability: { en: 'Sun – Thu | 10:00 AM – 5:00 PM (Placeholder)', ar: 'الأحد – الخميس | 10:00 ص – 5:00 م (نموذجي)' }
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
     },
     {
-      id: 'molecular-specialist',
-      initials: 'MD',
-      departmentId: 'molecular-diagnostics',
-      specialization: { en: 'Molecular Diagnostics', ar: 'التشخيص الجزيئي' },
-      name: { en: 'Molecular Diagnostics Lead (Sample Profile)', ar: 'مسؤول التشخيص الجزيئي (ملف نموذجي)' },
-      title: { en: 'Placeholder Specialist Role • Verify Credentials', ar: 'دور تخصصي نموذجي • بانتظار اعتماد البيانات' },
-      shortBio: {
-        en: 'Directs real-time PCR amplification quality, clean-room protocols, and nucleic acid validation.',
-        ar: 'يتولى متابعة جودة فحوصات PCR الفورية وإجراءات الغرف النظيفة والتحقق من الأحماض النووية.'
-      },
-      fullBio: {
-        en: 'Placeholder profile for Yemen Lab\'s Molecular Diagnostics section lead. Update with verified credentials once confirmed.',
-        ar: 'ملف تمهيدي لمسؤول وحدة التشخيص الجزيئي في يمن لاب، يُحدّث بالمؤهلات الرسمية عند اعتمادها.'
-      },
-      focusAreas: {
-        en: ['Real-Time PCR Assays', 'Contamination Prevention Protocols', 'Molecular Quality Assurance'],
-        ar: ['فحوصات PCR الفورية', 'بروتوكولات منع التلوث', 'ضمان الجودة الجزيئية']
-      },
-      availability: { en: 'Sat – Wed | 9:00 AM – 3:00 PM (Placeholder)', ar: 'السبت – الأربعاء | 9:00 ص – 3:00 م (نموذجي)' }
-    },
-    {
-      id: 'pathology-consultant',
-      initials: 'HP',
+      id: 'tahani-al-absi',
+      initials: 'ت.ع',
       departmentId: 'histopathology',
-      specialization: { en: 'Histopathology & Cytology', ar: 'الأنسجة والخلايا المرضية' },
-      name: { en: 'Histopathology Consultant (Sample Profile)', ar: 'استشاري الأنسجة والخلايا (ملف نموذجي)' },
-      title: { en: 'Placeholder Specialist Role • Verify Credentials', ar: 'دور تخصصي نموذجي • بانتظار اعتماد البيانات' },
+      badge: { en: 'Specialist', ar: 'أخصائي' },
+      specialization: {
+        en: 'General & Laparoscopic Surgery',
+        ar: 'جراحة عامة ومناظير'
+      },
+      name: {
+        en: 'Dr. Tahani Amin Abdo Al-Absi',
+        ar: 'د / تهاني أمين عبده العبسي'
+      },
+      title: {
+        en: 'Arab Board in General & Laparoscopic Surgery • Assistant Professor (21 September University)',
+        ar: 'أخصائي جراحة عامة ومناظير • أستاذ مساعد بجامعة 21 سبتمبر • الزمالة العربية'
+      },
       shortBio: {
-        en: 'Reviews tissue biopsies, cytological preparations, and structured diagnostic pathology reports.',
-        ar: 'يراجع عينات الخزعات النسيجية والمسحات الخلوية ويعتمد تقارير علم الأمراض المنظمة.'
+        en: 'General & Laparoscopic Surgery Specialist, Assistant Professor at the Faculty of Medicine (21 September University), holding the Arab Board in General & Laparoscopic Surgery.',
+        ar: 'أخصائي جراحة عامة ومناظير، أستاذ مساعد في كلية الطب بجامعة 21 سبتمبر، وحاصلة على البورد/الزمالة العربية في الجراحة العامة والمناظير.'
       },
       fullBio: {
-        en: 'Demonstration consultant profile for Yemen Lab\'s Histopathology & Cytology division.',
-        ar: 'ملف استشاري توضيحي لقسم الأنسجة والخلايا في يمن لاب.'
+        en: 'Dr. Tahani Amin Abdo Al-Absi earned her MBBS from Sana\'a University (2009) and holds the Arab Board / Fellowship in General and Laparoscopic Surgery. She is an Assistant Professor at the Faculty of Medicine, 21 September University, specializing in general, laparoscopic, gastrointestinal, colorectal, endocrine, and trauma surgery alongside outpatient laser and minor surgical procedures.',
+        ar: 'د / تهاني أمين عبده العبسي حاصلة على بكالوريوس طب عام وجراحة من جامعة صنعاء (2009م) والبورد/الزمالة العربية في الجراحة العامة والمناظير، وعضو هيئة تدريس (أستاذ مساعد) في كلية الطب بجامعة 21 سبتمبر.'
       },
       focusAreas: {
-        en: ['Tissue Biopsy Diagnosis', 'Cytopathology Screening', 'Diagnostic Quality Review'],
-        ar: ['تشخيص الخزعات النسيجية', 'فحص الخلايا المرضية', 'مراجعة جودة التقارير']
+        en: [
+          'General surgery, laparoscopic surgery, and gastrointestinal surgery',
+          'Colorectal surgery, endocrine surgery (including thyroid), and trauma surgery',
+          'Clinic procedures: laser hemorrhoid treatment, sebaceous cyst excision, and pediatric tongue-tie release'
+        ],
+        ar: [
+          'الجراحة العامة، جراحة المناظير، وجراحة الجهاز الهضمي',
+          'جراحة القولون والمستقيم، جراحة الغدد الصماء (مثل الغدة الدرقية)، وجراحة الإصابات',
+          'إجراءات العيادة: علاج البواسير بالليزر، استئصال الأكياس الدهنية، وعمليات تحرير اللسان المربوط للأطفال'
+        ]
       },
-      availability: { en: 'By Appointment (Placeholder)', ar: 'بحجز مسبق (نموذجي)' }
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'ali-al-ashwal',
+      initials: 'ع.أ',
+      departmentId: 'immunology',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Oncology & Radiation Therapy',
+        ar: 'علاج الأورام والعلاج الإشعاعي'
+      },
+      name: {
+        en: 'Dr. Ali Abdullah Al-Ashwal',
+        ar: 'د / علي عبدالله الأشول'
+      },
+      title: {
+        en: 'Consultant Oncologist • IAEA Certified • NCI (USA) & Victoria Hospital (Canada) Training',
+        ar: 'استشاري علاج الأورام والعلاج الإشعاعي • إجازة IAEA وتدريب NCI ومستشفى الملكة فيكتوريا (كندا)'
+      },
+      shortBio: {
+        en: 'Consultant in Oncology, Radiation Therapy & Early Cancer Detection with certification from the IAEA and clinical/research training at the U.S. National Cancer Institute (NCI) and Victoria Hospital, Canada.',
+        ar: 'استشاري علاج الأورام والعلاج بالإشعاع والكشف المبكر للسرطان، حاصل على إجازة الوكالة الدولية للطاقة الذرية (IAEA) وتدريب المعهد القومي الأمريكي للسرطان (NCI) ومستشفى الملكة فيكتوريا بكندا.'
+      },
+      fullBio: {
+        en: 'Dr. Ali Abdullah Al-Ashwal is a Consultant in Oncology and Radiation Therapy holding an MBBS, Fellowship of the College of Physicians and Surgeons in Oncology and Radiotherapy, IAEA certification in oncology, a research training certificate from the U.S. National Cancer Institute (NCI), and clinical training and experience from Victoria Hospital in London, Ontario, Canada.',
+        ar: 'د / علي عبدالله الأشول استشاري علاج الأورام والعلاج بالإشعاع والكشف المبكر للسرطان، حاصل على بكالوريوس الطب والجراحة، وزمالة كلية الأطباء والجراحين في علاج الأورام والعلاج بالأشعة، وإجازة في مجال علاج الأورام من الوكالة الدولية للطاقة الذرية (IAEA)، وشهادة تدريب في مجال أبحاث السرطان من المعهد القومي الأمريكي للسرطان (NCI)، وشهادة تدريب وخبرة من مستشفى الملكة فيكتوريا – لندن، أونتاريو، كندا.'
+      },
+      focusAreas: {
+        en: [
+          'Diagnosis, follow-up, and treatment of various tumors and cancers',
+          'Developing individualized treatment plans tailored to diagnosis and patient health',
+          'Specialized radiation therapy and chemotherapy management',
+          'Early cancer detection and continuous monitoring throughout treatment phases'
+        ],
+        ar: [
+          'تشخيص ومتابعة وعلاج مختلف أنواع الأورام والسرطانات',
+          'وضع الخطط العلاجية المناسبة لكل حالة وفق التشخيص والحالة الصحية للمريض',
+          'متخصص في علاج الأورام والعلاج بالأشعة والعلاج الكيميائي',
+          'الكشف المبكر عن السرطان والمتابعة المستمرة للحالات خلال مراحل العلاج'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'maher-ghaith',
+      initials: 'م.غ',
+      departmentId: 'microbiology',
+      badge: { en: 'Senior Specialist', ar: 'أخصائي أول' },
+      specialization: {
+        en: 'Pulmonology, Tuberculosis & Bronchoscopy',
+        ar: 'أمراض الصدر والدرن ومناظير الشعب الهوائية'
+      },
+      name: {
+        en: 'Dr. Maher Muneer Ghaith',
+        ar: 'د / ماهر منير غيث'
+      },
+      title: {
+        en: 'Senior Specialist in Chest Diseases, Tuberculosis & Bronchoscopy',
+        ar: 'أخصائي أول أمراض الصدر والدرن ومناظير الشعب الهوائية'
+      },
+      shortBio: {
+        en: 'Senior Specialist in Pulmonology, Tuberculosis, and Bronchoscopy diagnosing and treating asthma, COPD, chest infections, sleep breathing disorders, and pulmonary function.',
+        ar: 'أخصائي أول أمراض الصدر والدرن ومناظير الشعب الهوائية، متخصص في تشخيص وعلاج أمراض الصدر والربو والانسداد الرئوي المزمن ومناظير الشعب الهوائية.'
+      },
+      fullBio: {
+        en: 'Dr. Maher Muneer Ghaith is a Senior Specialist in Chest Diseases, Tuberculosis, and Bronchoscopy. He manages acute and chronic respiratory disorders, asthma and allergies, COPD, diagnostic bronchoscopy, sleep-disordered breathing, post-COVID-19 pulmonary follow-up, and spirometry lung function testing.',
+        ar: 'الدكتور ماهر منير غيث أخصائي أول أمراض الصدر والدرن ومناظير الشعب الهوائية، يقدم رعاية تشخيصية وعلاجية متكاملة لأمراض الصدر والجهاز التنفسي ومناظير الشعب الهوائية واضطرابات النوم والتنفس وقياس وظائف الرئة.'
+      },
+      focusAreas: {
+        en: [
+          'Diagnosis and treatment of chest and respiratory system diseases',
+          'Asthma, allergies, and chronic obstructive pulmonary disease (COPD)',
+          'Chest infections and bronchitis',
+          'Bronchoscopy procedures',
+          'Sleep and breathing disorders',
+          'Post-COVID-19 follow-up and pulmonary function testing (Spirometry)'
+        ],
+        ar: [
+          'تشخيص وعلاج أمراض الصدر والجهاز التنفسي',
+          'الربو، الحساسية، وأمراض الرئة المزمنة (COPD)',
+          'التهابات الصدر والقصبات الهوائية',
+          'مناظير الشعب الهوائية',
+          'اضطرابات النوم والتنفس',
+          'المتابعة بعد الإصابة بكوفيد-19 وقياس وظائف الرئة (Spirometry)'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
     }
   ];
 
@@ -142,7 +262,7 @@
       '<article class="card doctor-card reveal is-visible">' +
         '<div class="doctor-card__avatar">' +
           '<div class="doctor-card__monogram" aria-hidden="true">' + doc.initials + '</div>' +
-          '<span class="badge badge--teal">' + t('common.sampleProfileBadge', lang) + '</span>' +
+          '<span class="badge badge--teal">' + pick(doc.badge, lang) + '</span>' +
         '</div>' +
         '<div class="doctor-card__body">' +
           '<div class="doctor-card__spec">' + pick(doc.specialization, lang) + '</div>' +
@@ -173,34 +293,22 @@
     if (!grid) return;
 
     var searchInput = document.getElementById('doctor-search');
-    var specSelect = document.getElementById('doctor-spec-filter');
     var deptSelect = document.getElementById('doctor-dept-filter');
+    var sortSelect = document.getElementById('doctor-sort');
     var resetBtn = document.getElementById('doctor-reset');
 
-    function populateFilters() {
+    function populateDeptSelect() {
+      if (!deptSelect || !global.YL_DEPARTMENTS) return;
       var lang = global.YemenLabI18n.getLang();
       var pick = global.YemenLabI18n.pick;
       var t = global.YemenLabI18n.t;
+      var currentVal = deptSelect.value;
 
-      if (specSelect) {
-        var curSpec = specSelect.value;
-        specSelect.innerHTML = '<option value="">' + t('doctors.filterSpec', lang) + '</option>' +
-          DOCTORS.filter(function (d, idx, arr) {
-            return arr.findIndex(function (x) { return x.specialization.en === d.specialization.en; }) === idx;
-          }).map(function (d) {
-            return '<option value="' + d.specialization.en + '">' + pick(d.specialization, lang) + '</option>';
-          }).join('');
-        specSelect.value = curSpec;
-      }
-
-      if (deptSelect && global.YL_DEPARTMENTS) {
-        var curDept = deptSelect.value;
-        deptSelect.innerHTML = '<option value="">' + t('doctors.filterDept', lang) + '</option>' +
-          global.YL_DEPARTMENTS.map(function (dept) {
-            return '<option value="' + dept.id + '">' + pick(dept.name, lang) + '</option>';
-          }).join('');
-        deptSelect.value = curDept;
-      }
+      deptSelect.innerHTML = '<option value="">' + t('doctors.filterDept', lang) + '</option>' +
+        global.YL_DEPARTMENTS.map(function (d) {
+          return '<option value="' + d.id + '">' + pick(d.name, lang) + '</option>';
+        }).join('');
+      deptSelect.value = currentVal;
     }
 
     function render() {
@@ -208,20 +316,24 @@
       var pick = global.YemenLabI18n.pick;
       var t = global.YemenLabI18n.t;
       var query = searchInput ? searchInput.value : '';
-      var specVal = specSelect ? specSelect.value : '';
       var deptVal = deptSelect ? deptSelect.value : '';
+      var sortVal = sortSelect ? sortSelect.value : 'name';
 
       var filtered = DOCTORS.filter(function (doc) {
-        var matchesSpec = !specVal || doc.specialization.en === specVal;
-        var matchesDept = !deptVal || doc.departmentId === deptVal;
+        var deptMatch = !deptVal || doc.departmentId === deptVal;
         var fields = [
           pick(doc.name, 'en'),
           pick(doc.name, 'ar'),
           pick(doc.specialization, lang),
-          pick(doc.shortBio, lang)
+          pick(doc.shortBio, lang),
+          pick(doc.focusAreas, lang).join(' ')
         ];
-        return matchesSpec && matchesDept && global.YemenLabFilters.matchesQuery(fields, query);
+        return deptMatch && global.YemenLabFilters.matchesQuery(fields, query);
       });
+
+      filtered = global.YemenLabFilters.sortByLocale(filtered, function (item) {
+        return sortVal === 'spec' ? pick(item.specialization, lang) : pick(item.name, lang);
+      }, lang);
 
       if (!filtered.length) {
         grid.innerHTML = '<div class="empty-state"><p>' + t('common.noResults', lang) + '</p></div>';
@@ -234,23 +346,23 @@
     }
 
     if (searchInput) searchInput.addEventListener('input', render);
-    if (specSelect) specSelect.addEventListener('change', render);
     if (deptSelect) deptSelect.addEventListener('change', render);
+    if (sortSelect) sortSelect.addEventListener('change', render);
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
-        if (specSelect) specSelect.value = '';
         if (deptSelect) deptSelect.value = '';
+        if (sortSelect) sortSelect.value = 'name';
         render();
       });
     }
 
     document.addEventListener('yl:langchange', function () {
-      populateFilters();
+      populateDeptSelect();
       render();
     });
 
-    populateFilters();
+    populateDeptSelect();
     render();
   }
 
@@ -289,7 +401,7 @@
             '<div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;">' +
               '<div class="doctor-card__monogram" style="background:var(--yl-navy);width:88px;height:88px;font-size:1.75rem;">' + doc.initials + '</div>' +
               '<div>' +
-                '<span class="badge badge--teal" style="margin-bottom:0.5rem;">' + t('common.sampleProfileBadge', lang) + '</span>' +
+                '<span class="badge badge--teal" style="margin-bottom:0.5rem;">' + pick(doc.badge, lang) + '</span>' +
                 '<h2 style="font-size:clamp(1.4rem,2.5vw,1.9rem);">' + pick(doc.name, lang) + '</h2>' +
                 '<p style="color:var(--yl-red);font-weight:700;">' + pick(doc.specialization, lang) + (dept ? ' • ' + pick(dept.name, lang) : '') + '</p>' +
                 '<p style="color:var(--yl-muted-dark);font-size:0.9rem;">' + pick(doc.title, lang) + '</p>' +

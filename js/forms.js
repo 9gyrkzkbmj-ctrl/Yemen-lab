@@ -6,7 +6,8 @@
 (function (global) {
   'use strict';
 
-  var WHATSAPP_NUMBER = '967785712799';
+  var WHATSAPP_APPOINTMENT_NUMBER = '967777710071';
+  var WHATSAPP_CONTACT_NUMBER = '967781010451';
 
   function setError(input, message) {
     if (!input) return;
@@ -31,8 +32,8 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
   }
 
-  function buildWhatsAppUrl(text) {
-    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  function buildWhatsAppUrl(text, number) {
+    return 'https://wa.me/' + (number || WHATSAPP_CONTACT_NUMBER) + '?text=' + encodeURIComponent(text);
   }
 
   function initContactForm() {
@@ -100,7 +101,7 @@
               ? 'هذا نموذج عرض واجهة أمامية فقط ولا يتم حفظ البيانات أو إرسالها لخادم. يمكنك متابعة إرسال رسالتك مباشرة عبر واتساب:'
               : 'This is a frontend demonstration form—no information is stored or sent to a backend server. You may send this inquiry directly via WhatsApp:') +
           '</p>' +
-          '<a class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer" href="' + buildWhatsAppUrl(waText) + '">' +
+          '<a class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer" href="' + buildWhatsAppUrl(waText, WHATSAPP_CONTACT_NUMBER) + '">' +
             (lang === 'ar' ? 'إرسال عبر واتساب' : 'Send via WhatsApp') +
           '</a>';
       }
@@ -169,33 +170,36 @@
       var serviceType = serviceSelect ? serviceSelect.value : 'lab';
       var currentVal = targetSelect.value;
 
-      var options = [];
+      var optionsHtml = '';
       if (serviceType === 'consult' && global.YL_DOCTORS) {
-        options = global.YL_DOCTORS.map(function (d) {
-          return { value: d.id, label: pick(d.name, lang) };
-        });
+        optionsHtml = global.YL_DOCTORS.map(function (d) {
+          return '<option value="' + d.id + '">' + pick(d.name, lang) + '</option>';
+        }).join('');
       } else {
-        if (global.YL_PACKAGES) {
-          global.YL_PACKAGES.forEach(function (p) {
-            options.push({ value: p.id, label: (lang === 'ar' ? 'باقة: ' : 'Package: ') + pick(p.name, lang) });
-          });
+        if (global.YL_PACKAGES && global.YL_PACKAGES.length) {
+          optionsHtml += '<optgroup label="' + (lang === 'ar' ? 'الباقات الصحية' : 'Health Packages') + '">' +
+            global.YL_PACKAGES.map(function (p) {
+              return '<option value="' + p.id + '">' + pick(p.name, lang) + '</option>';
+            }).join('') +
+          '</optgroup>';
         }
-        if (global.YL_DEPARTMENTS) {
-          global.YL_DEPARTMENTS.forEach(function (d) {
-            options.push({ value: d.id, label: (lang === 'ar' ? 'قسم: ' : 'Department: ') + pick(d.name, lang) });
-          });
+        if (global.YL_DEPARTMENTS && global.YL_DEPARTMENTS.length) {
+          optionsHtml += '<optgroup label="' + (lang === 'ar' ? 'الأقسام الطبية' : 'Medical Departments') + '">' +
+            global.YL_DEPARTMENTS.map(function (d) {
+              return '<option value="' + d.id + '">' + pick(d.name, lang) + '</option>';
+            }).join('') +
+          '</optgroup>';
         }
-        if (global.YL_TESTS) {
-          global.YL_TESTS.forEach(function (test) {
-            options.push({ value: test.id, label: (lang === 'ar' ? 'فحص: ' : 'Test: ') + pick(test.name, lang) });
-          });
+        if (global.YL_TESTS && global.YL_TESTS.length) {
+          optionsHtml += '<optgroup label="' + (lang === 'ar' ? 'الفحوصات الفردية' : 'Individual Tests') + '">' +
+            global.YL_TESTS.map(function (test) {
+              return '<option value="' + test.id + '">' + pick(test.name, lang) + '</option>';
+            }).join('') +
+          '</optgroup>';
         }
       }
 
-      targetSelect.innerHTML = '<option value="">' + (lang === 'ar' ? '-- اختر الخدمة أو الفحص --' : '-- Select Option --') + '</option>' +
-        options.map(function (o) {
-          return '<option value="' + o.value + '">' + o.label + '</option>';
-        }).join('');
+      targetSelect.innerHTML = '<option value="">' + (lang === 'ar' ? '-- اختر الخدمة أو الفحص --' : '-- Select Option --') + '</option>' + optionsHtml;
 
       var params = new URLSearchParams(global.location.search);
       var preselect = params.get('package') || params.get('test') || params.get('service') || params.get('doctor') || currentVal;
@@ -243,7 +247,7 @@
       if (!valid) return;
 
       var waText = buildAppointmentDraft(lang);
-      var waUrl = buildWhatsAppUrl(waText);
+      var waUrl = buildWhatsAppUrl(waText, WHATSAPP_APPOINTMENT_NUMBER);
 
       var waPopup = global.open(waUrl, '_blank', 'noopener,noreferrer');
       if (!waPopup) {

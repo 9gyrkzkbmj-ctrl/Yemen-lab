@@ -245,12 +245,6 @@
         render();
       });
     }
-    target.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-open-test]');
-      if (btn && global.YemenLabPackages && global.YemenLabPackages.openTestModal) {
-        global.YemenLabPackages.openTestModal(btn.getAttribute('data-open-test'));
-      }
-    });
 
     document.addEventListener('yl:langchange', render);
     render();
@@ -292,9 +286,10 @@
 
       var testsHtml = relatedTests.length
         ? relatedTests.map(function (test) {
+            var badgeText = test.section ? pick(test.section, lang) : pick(dept.name, lang);
             return (
               '<div class="card">' +
-                '<span class="badge badge--teal" style="align-self:flex-start;margin-bottom:0.75rem;">' + pick(dept.name, lang) + '</span>' +
+                '<span class="badge badge--teal" style="align-self:flex-start;margin-bottom:0.75rem;">' + badgeText + '</span>' +
                 '<h4 class="card__title">' + pick(test.name, lang) + '</h4>' +
                 '<p class="card__text">' + pick(test.purpose, lang) + '</p>' +
                 '<div class="card__footer">' +
