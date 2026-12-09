@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Yemen Lab — Responsive Breakpoints (320px to 1920px+)
+   ========================================================================== */
+
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1340px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .main-nav {
+    gap: 0.1rem;
+  }
+
+  .nav-link {
+    padding: 0.55rem 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .top-bar__info {
+    gap: 0.5rem 1rem;
+  }
+
+  .main-nav,
+  .header-actions .btn--primary {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero__grid,
+  .split-layout,
+  .split-layout--reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__floating-card {
+    inset-inline-start: 1rem;
+    inset-block-end: 1rem;
+  }
+
+  .grid-3,
+  .grid-4,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .carousel__track {
+    grid-auto-columns: calc(50% - 0.75rem);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 70px;
+    --section-py: 3rem;
+  }
+
+  .top-bar {
+    display: none;
+  }
+
+  .brand-logo img,
+  .brand-logo svg {
+    height: 40px;
+  }
+
+  .header-actions {
+    gap: 0.5rem;
+  }
+
+  .hero {
+    padding-block: 2.5rem 3.25rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__floating-card {
+    position: static;
+    margin-top: 1rem;
+    max-width: none;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .stats-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel__track {
+    grid-auto-columns: 100%;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-bar > * {
+    flex: 0 0 auto !important;
+    width: 100%;
+  }
+
+  .cta-banner {
+    padding: 2rem 1.5rem;
+  }
+
+  .cta-banner .btn {
+    width: 100%;
+  }
+
+  .tabs-nav {
+    display: flex;
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  .floating-actions {
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+  }
+
+  .fab {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 374px) {
+  .lang-switch__btn {
+    padding: 0.3rem 0.52rem;
+    font-size: 0.75rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+}

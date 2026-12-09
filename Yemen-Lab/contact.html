@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14152D">
+  <title>Contact Us — Yemen Lab</title>
+  <meta name="description" content="Contact Yemen Lab in Sana'a, Yemen. Phone, WhatsApp, email, working hours, and inquiry form.">
+  <link rel="icon" type="image/svg+xml" href="assets/logos/yemen-lab-mark.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logos/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/logos/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page-title-key="nav.contact">
+  <noscript><div style="background:#14152D;color:#fff;padding:1rem;text-align:center;font-family:sans-serif">Please enable JavaScript to view Yemen Lab. / يرجى تفعيل جافاسكربت لعرض الموقع.<br>WhatsApp / Tel: <a href="tel:+967785712799" style="color:#94C8CC">+967 785 712 799</a></div></noscript>
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <span class="breadcrumbs__sep">/</span>
+          <span data-i18n="nav.contact">Contact Us</span>
+        </nav>
+        <h1 class="page-hero__title" data-i18n="contact.heroTitle">Contact Yemen Lab</h1>
+        <p class="page-hero__desc" data-i18n="contact.heroDesc">Reach our Sana'a team by phone, WhatsApp, email, or visit our branch on Alsafia Street.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-layout" style="align-items:flex-start;">
+        <div>
+          <h2 class="section-title" style="font-size:1.75rem;" data-i18n="contact.infoTitle">Direct Contact &amp; Branches</h2>
+          <div class="grid" style="gap:1rem;margin-bottom:2rem;">
+            <div class="card" style="padding:1.25rem;">
+              <strong style="color:var(--yl-navy);" data-en="Main Branch — Sana'a" data-ar="الفرع الرئيسي — صنعاء">Main Branch — Sana'a</strong>
+              <p style="color:var(--yl-muted-dark);margin-top:0.25rem;" data-i18n="brand.address">Alsafia St., Sana'a, Yemen</p>
+            </div>
+            <div class="card" style="padding:1.25rem;">
+              <strong style="color:var(--yl-navy);" data-en="Phone &amp; WhatsApp" data-ar="الهاتف وواتساب">Phone &amp; WhatsApp</strong>
+              <p style="margin-top:0.25rem;"><a href="tel:+967785712799" dir="ltr" style="color:var(--yl-red);font-weight:700;">+967 785 712 799</a></p>
+            </div>
+            <div class="card" style="padding:1.25rem;">
+              <strong style="color:var(--yl-navy);" data-en="Email" data-ar="البريد الإلكتروني">Email</strong>
+              <p style="margin-top:0.25rem;"><a href="mailto:ammar@yemanlab.com" style="color:var(--yl-navy);font-weight:700;">ammar@yemanlab.com</a></p>
+            </div>
+            <div class="card" style="padding:1.25rem;">
+              <strong style="color:var(--yl-navy);" data-en="Working Hours" data-ar="ساعات العمل">Working Hours</strong>
+              <p style="color:var(--yl-muted-dark);margin-top:0.25rem;" data-i18n="brand.hours">Sat – Thu: 7:30 AM – 9:00 PM | Fri: Emergency &amp; Pre-booked</p>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--yl-navy);color:#FFFFFF;border:0;">
+            <h3 style="color:#FFFFFF;margin-bottom:0.5rem;" data-i18n="contact.mapTitle">Our Primary Location</h3>
+            <p style="color:rgba(255,255,255,0.8);margin-bottom:1.25rem;" data-i18n="brand.address">Alsafia St., Sana'a, Yemen</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <a class="btn btn--teal btn--sm" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/SqmYTPxypyiaw2o57?g_st=ic" data-en="Open in Google Maps" data-ar="افتح الموقع في خرائط جوجل">Open in Google Maps</a>
+              <a class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/967785712799" data-i18n="common.whatsapp">WhatsApp Us</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:clamp(1.5rem,3vw,2.25rem);">
+          <h2 class="section-title" style="font-size:1.65rem;" data-i18n="contact.formTitle">Send Us a Message</h2>
+          <p style="color:var(--yl-muted-dark);margin-bottom:1.5rem;font-size:0.95rem;" data-i18n="contact.formLead">
+            This frontend form validates your inquiry locally and lets you continue directly via WhatsApp. No data is transmitted to a backend server.
+          </p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="form-label" for="c-name"><span data-i18n="contact.fullName">Full Name</span> <span>*</span></label>
+                <input class="input" id="c-name" name="fullName" type="text" required>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="c-phone"><span data-i18n="contact.phone">Phone Number</span> <span>*</span></label>
+                <input class="input" id="c-phone" name="phone" type="tel" dir="ltr" placeholder="+967 785 712 799" required>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="c-email"><span data-i18n="contact.email">Email Address</span> <span>*</span></label>
+                <input class="input" id="c-email" name="email" type="email" dir="ltr" required>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="c-subject"><span data-i18n="contact.subject">Subject</span> <span>*</span></label>
+                <input class="input" id="c-subject" name="subject" type="text" required>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field form-field--full">
+                <label class="form-label" for="c-message"><span data-i18n="contact.message">Your Message</span> <span>*</span></label>
+                <textarea class="textarea" id="c-message" name="message" rows="4" required></textarea>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-field form-field--full">
+                <button type="submit" class="btn btn--primary btn--lg" data-i18n="contact.submit">Validate &amp; Preview Message</button>
+              </div>
+            </div>
+          </form>
+
+          <div id="contact-form-success" class="form-success" style="margin-top:1.5rem;" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/filters.js"></script>
+  <script defer src="js/departments.js"></script>
+  <script defer src="js/doctors.js"></script>
+  <script defer src="js/packages.js"></script>
+  <script defer src="js/offers.js"></script>
+  <script defer src="js/forms.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

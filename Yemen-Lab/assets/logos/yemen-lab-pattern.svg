@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <defs>
+    <g id="yl-unit">
+      <circle cx="30" cy="10.5" r="5.5" fill="currentColor"/>
+      <path d="M44.5 22.5 L22 45 C16 51 15.5 62 22 67 C25.5 69.5 30 69.5 33.5 69.5" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15.5 22.5 L38 45 C45 52 45 65 37 73 C31 79 23 80.5 16 80.5" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M42 57 L28 57" stroke="currentColor" stroke-width="6.2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g color="#E30E30" opacity="0.14">
+    <use href="#yl-unit" x="0" y="0"/>
+    <use href="#yl-unit" x="60" y="30"/>
+    <use href="#yl-unit" x="120" y="0"/>
+    <use href="#yl-unit" x="180" y="30"/>
+    <use href="#yl-unit" x="0" y="95"/>
+    <use href="#yl-unit" x="60" y="125"/>
+    <use href="#yl-unit" x="120" y="95"/>
+    <use href="#yl-unit" x="180" y="125"/>
+    <use href="#yl-unit" x="0" y="190"/>
+    <use href="#yl-unit" x="120" y="190"/>
+  </g>
+</svg>
