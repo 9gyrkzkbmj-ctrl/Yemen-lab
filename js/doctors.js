@@ -7,7 +7,7 @@
   var DOCTORS = [
     {
       id: 'akram-al-hajj',
-      initials: 'أ.ح',
+      initials: { en: 'AH', ar: 'أ.ح' },
       departmentId: 'clinical-chemistry',
       badge: { en: 'Senior Consultant', ar: 'استشاري أول' },
       specialization: {
@@ -46,7 +46,7 @@
     },
     {
       id: 'ashjan-al-wazir',
-      initials: 'أ.و',
+      initials: { en: 'AW', ar: 'أ.و' },
       departmentId: 'hormonal-testing',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -85,7 +85,7 @@
     },
     {
       id: 'mohammed-aqlan',
-      initials: 'م.ع',
+      initials: { en: 'MA', ar: 'م.ع' },
       departmentId: 'hematology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -130,7 +130,7 @@
     },
     {
       id: 'tahani-al-absi',
-      initials: 'ت.ع',
+      initials: { en: 'TA', ar: 'ت.ع' },
       departmentId: 'histopathology',
       badge: { en: 'Specialist', ar: 'أخصائي' },
       specialization: {
@@ -169,7 +169,7 @@
     },
     {
       id: 'ali-al-ashwal',
-      initials: 'ع.أ',
+      initials: { en: 'AA', ar: 'ع.أ' },
       departmentId: 'immunology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -210,7 +210,7 @@
     },
     {
       id: 'maher-ghaith',
-      initials: 'م.غ',
+      initials: { en: 'MG', ar: 'م.غ' },
       departmentId: 'microbiology',
       badge: { en: 'Senior Specialist', ar: 'أخصائي أول' },
       specialization: {
@@ -261,7 +261,7 @@
     return (
       '<article class="card doctor-card reveal is-visible">' +
         '<div class="doctor-card__avatar">' +
-          '<div class="doctor-card__monogram" aria-hidden="true">' + doc.initials + '</div>' +
+          '<div class="doctor-card__monogram" aria-hidden="true">' + pick(doc.initials, lang) + '</div>' +
           '<span class="badge badge--teal">' + pick(doc.badge, lang) + '</span>' +
         '</div>' +
         '<div class="doctor-card__body">' +
@@ -293,22 +293,45 @@
     if (!grid) return;
 
     var searchInput = document.getElementById('doctor-search');
+    var specSelect = document.getElementById('doctor-spec-filter');
     var deptSelect = document.getElementById('doctor-dept-filter');
     var sortSelect = document.getElementById('doctor-sort');
     var resetBtn = document.getElementById('doctor-reset');
 
-    function populateDeptSelect() {
-      if (!deptSelect || !global.YL_DEPARTMENTS) return;
+    function populateFilters() {
       var lang = global.YemenLabI18n.getLang();
       var pick = global.YemenLabI18n.pick;
       var t = global.YemenLabI18n.t;
-      var currentVal = deptSelect.value;
 
-      deptSelect.innerHTML = '<option value="">' + t('doctors.filterDept', lang) + '</option>' +
-        global.YL_DEPARTMENTS.map(function (d) {
-          return '<option value="' + d.id + '">' + pick(d.name, lang) + '</option>';
-        }).join('');
-      deptSelect.value = currentVal;
+      if (specSelect) {
+        var curSpec = specSelect.value;
+        var seenSpecs = {};
+        var specOptions = [];
+        DOCTORS.forEach(function (doc) {
+          var key = doc.specialization.en;
+          if (!seenSpecs[key]) {
+            seenSpecs[key] = true;
+            specOptions.push({ value: key, label: pick(doc.specialization, lang) });
+          }
+        });
+        specSelect.innerHTML = '<option value="">' + (lang === 'ar' ? 'جميع التخصصات' : 'All Specializations') + '</option>' +
+          specOptions.map(function (s) {
+            return '<option value="' + s.value + '">' + s.label + '</option>';
+          }).join('');
+        specSelect.value = curSpec;
+      }
+
+      if (deptSelect && global.YL_DEPARTMENTS) {
+        var curDept = deptSelect.value;
+        var activeDepts = {};
+        DOCTORS.forEach(function (doc) { activeDepts[doc.departmentId] = true; });
+        var depts = global.YL_DEPARTMENTS.filter(function (d) { return activeDepts[d.id]; });
+        deptSelect.innerHTML = '<option value="">' + t('doctors.filterDept', lang) + '</option>' +
+          depts.map(function (d) {
+            return '<option value="' + d.id + '">' + pick(d.name, lang) + '</option>';
+          }).join('');
+        deptSelect.value = curDept;
+      }
     }
 
     function render() {
@@ -316,19 +339,24 @@
       var pick = global.YemenLabI18n.pick;
       var t = global.YemenLabI18n.t;
       var query = searchInput ? searchInput.value : '';
+      var specVal = specSelect ? specSelect.value : '';
       var deptVal = deptSelect ? deptSelect.value : '';
       var sortVal = sortSelect ? sortSelect.value : 'name';
 
       var filtered = DOCTORS.filter(function (doc) {
+        var specMatch = !specVal || doc.specialization.en === specVal;
         var deptMatch = !deptVal || doc.departmentId === deptVal;
         var fields = [
           pick(doc.name, 'en'),
           pick(doc.name, 'ar'),
-          pick(doc.specialization, lang),
+          pick(doc.specialization, 'en'),
+          pick(doc.specialization, 'ar'),
+          pick(doc.title, 'en'),
+          pick(doc.title, 'ar'),
           pick(doc.shortBio, lang),
           pick(doc.focusAreas, lang).join(' ')
         ];
-        return deptMatch && global.YemenLabFilters.matchesQuery(fields, query);
+        return specMatch && deptMatch && global.YemenLabFilters.matchesQuery(fields, query);
       });
 
       filtered = global.YemenLabFilters.sortByLocale(filtered, function (item) {
@@ -346,11 +374,13 @@
     }
 
     if (searchInput) searchInput.addEventListener('input', render);
+    if (specSelect) specSelect.addEventListener('change', render);
     if (deptSelect) deptSelect.addEventListener('change', render);
     if (sortSelect) sortSelect.addEventListener('change', render);
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
+        if (specSelect) specSelect.value = '';
         if (deptSelect) deptSelect.value = '';
         if (sortSelect) sortSelect.value = 'name';
         render();
@@ -358,11 +388,11 @@
     }
 
     document.addEventListener('yl:langchange', function () {
-      populateDeptSelect();
+      populateFilters();
       render();
     });
 
-    populateDeptSelect();
+    populateFilters();
     render();
   }
 
@@ -399,7 +429,7 @@
         '<div class="card" style="padding:clamp(1.75rem,3.5vw,2.75rem);">' +
           '<div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;padding-bottom:1.75rem;border-bottom:1px solid var(--yl-border);margin-bottom:1.75rem;">' +
             '<div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;">' +
-              '<div class="doctor-card__monogram" style="background:var(--yl-navy);width:88px;height:88px;font-size:1.75rem;">' + doc.initials + '</div>' +
+              '<div class="doctor-card__monogram" style="background:var(--yl-navy);width:88px;height:88px;font-size:1.75rem;">' + pick(doc.initials, lang) + '</div>' +
               '<div>' +
                 '<span class="badge badge--teal" style="margin-bottom:0.5rem;">' + pick(doc.badge, lang) + '</span>' +
                 '<h2 style="font-size:clamp(1.4rem,2.5vw,1.9rem);">' + pick(doc.name, lang) + '</h2>' +

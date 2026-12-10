@@ -6,8 +6,7 @@
 (function (global) {
   'use strict';
 
-  var WHATSAPP_APPOINTMENT_NUMBER = '967777710071';
-  var WHATSAPP_CONTACT_NUMBER = '967781010451';
+  var WHATSAPP_NUMBER = '967785712799';
 
   function setError(input, message) {
     if (!input) return;
@@ -32,15 +31,14 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
   }
 
-  function buildWhatsAppUrl(text, number) {
-    return 'https://wa.me/' + (number || WHATSAPP_CONTACT_NUMBER) + '?text=' + encodeURIComponent(text);
+  function buildWhatsAppUrl(text) {
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
   }
 
   function initContactForm() {
     var form = document.getElementById('contact-form');
     if (!form) return;
 
-    var successBox = document.getElementById('contact-form-success');
     var phoneInput = form.querySelector('[name="phone"]');
 
     if (phoneInput) {
@@ -84,26 +82,19 @@
 
       if (!valid) return;
 
+      var isAr = lang === 'ar';
       var waText =
-        'Yemen Lab Inquiry\n' +
-        'Name: ' + nameEl.value.trim() + '\n' +
-        'Phone: ' + phoneInput.value.trim() + '\n' +
-        'Email: ' + emailEl.value.trim() + '\n' +
-        'Subject: ' + subjectEl.value.trim() + '\n' +
-        'Message: ' + msgEl.value.trim();
+        (isAr ? 'استفسار عبر موقع يمن لاب' : 'Yemen Lab Inquiry') + '\n' +
+        (isAr ? 'الاسم: ' : 'Name: ') + nameEl.value.trim() + '\n' +
+        (isAr ? 'رقم الهاتف: ' : 'Phone: ') + phoneInput.value.trim() + '\n' +
+        (isAr ? 'البريد الإلكتروني: ' : 'Email: ') + emailEl.value.trim() + '\n' +
+        (isAr ? 'الموضوع: ' : 'Subject: ') + subjectEl.value.trim() + '\n' +
+        (isAr ? 'الرسالة: ' : 'Message: ') + msgEl.value.trim();
 
-      if (successBox) {
-        successBox.hidden = false;
-        successBox.innerHTML =
-          '<h3 style="margin-bottom:0.5rem;">' + (lang === 'ar' ? 'تم التحقق من الرسالة محلياً بنجاح' : 'Message Validated Locally') + '</h3>' +
-          '<p style="margin-bottom:1rem;">' +
-            (lang === 'ar'
-              ? 'هذا نموذج عرض واجهة أمامية فقط ولا يتم حفظ البيانات أو إرسالها لخادم. يمكنك متابعة إرسال رسالتك مباشرة عبر واتساب:'
-              : 'This is a frontend demonstration form—no information is stored or sent to a backend server. You may send this inquiry directly via WhatsApp:') +
-          '</p>' +
-          '<a class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer" href="' + buildWhatsAppUrl(waText, WHATSAPP_CONTACT_NUMBER) + '">' +
-            (lang === 'ar' ? 'إرسال عبر واتساب' : 'Send via WhatsApp') +
-          '</a>';
+      var waUrl = buildWhatsAppUrl(waText);
+      var waPopup = global.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!waPopup) {
+        global.location.href = waUrl;
       }
       form.reset();
     });
@@ -247,7 +238,7 @@
       if (!valid) return;
 
       var waText = buildAppointmentDraft(lang);
-      var waUrl = buildWhatsAppUrl(waText, WHATSAPP_APPOINTMENT_NUMBER);
+      var waUrl = buildWhatsAppUrl(waText);
 
       var waPopup = global.open(waUrl, '_blank', 'noopener,noreferrer');
       if (!waPopup) {

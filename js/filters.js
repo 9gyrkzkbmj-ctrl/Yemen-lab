@@ -5,7 +5,12 @@
   'use strict';
 
   function normalizeText(value) {
-    return String(value || '').toLowerCase().trim();
+    return String(value || '')
+      .toLowerCase()
+      .trim()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي');
   }
 
   function matchesQuery(fields, query) {
