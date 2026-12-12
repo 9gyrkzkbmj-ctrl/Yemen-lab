@@ -19,20 +19,11 @@
   }
 
   function renderBrandLogoSvg(darkBg, className) {
-    var textFill = darkBg ? '#FFFFFF' : '#14152D';
+    var src = darkBg ? 'assets/logos/yemen-lab-horizontal-dark.svg' : 'assets/logos/yemen-lab-horizontal-color.svg';
     var cls = className ? ' class="' + className + '"' : '';
-    return (
-      '<svg' + cls + ' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 120" width="144" height="48" fill="none" direction="ltr" role="img" aria-label="Yemen Lab">' +
-        '<g transform="translate(8, 5) scale(0.62)">' +
-          '<circle cx="60" cy="20" r="11" fill="#E41837"/>' +
-          '<path d="M87 43 L44 88 C32 101 32 123 45 133 C52 138 60 138 67 138" stroke="#E41837" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="M33 43 L76 88 C89 102 89 129 73 145 C61 157 46 161 32 161" stroke="#E41837" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>' +
-          '<path d="M82 114 L56 114" stroke="#E41837" stroke-width="12.5" stroke-linecap="round"/>' +
-        '</g>' +
-        '<text x="86" y="64" fill="' + textFill + '" font-family="\'Alexandria\', \'Lato\', sans-serif" font-size="38" font-weight="800" letter-spacing="-0.6">Yemen Lab</text>' +
-        '<text x="196" y="95" text-anchor="middle" direction="rtl" fill="' + textFill + '" font-family="\'Alexandria\', sans-serif" font-size="20" font-weight="300">يمن لاب للتحاليل الطبية</text>' +
-      '</svg>'
-    );
+    var h = darkBg ? 50 : 48;
+    var w = darkBg ? 117 : 112;
+    return '<img' + cls + ' src="' + src + '" alt="Yemen Lab" width="' + w + '" height="' + h + '">';
   }
 
   function renderHeader() {

@@ -199,7 +199,7 @@ ol {
   inset-inline-end: -40px;
   width: 340px;
   height: 340px;
-  background: url('../assets/logos/yemen-lab-pattern.svg') repeat;
+  background: url('../assets/logos/yemen-lab-pattern.svg?v=2') repeat;
   background-size: 200px 200px;
   opacity: 0.55;
   pointer-events: none;
@@ -387,7 +387,7 @@ html[dir="rtl"] .eyebrow {
 
 .hero {
   position: relative;
-  background: linear-gradient(135deg, var(--yl-navy-deep) 0%, var(--yl-navy) 58%, #1C2042 100%);
+  background: #14152D;
   color: #FFFFFF;
   overflow: hidden;
   padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem);
@@ -396,24 +396,17 @@ html[dir="rtl"] .eyebrow {
 .hero::before {
   content: '';
   position: absolute;
-  inset-block-start: -140px;
-  inset-inline-end: -140px;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(227, 14, 48, 0.24) 0%, rgba(227, 14, 48, 0) 70%);
+  inset: 0;
+  background: url('../assets/images/hero-brand-bg.png?v=2') left center / auto 100% no-repeat;
+  opacity: 0.72;
   pointer-events: none;
 }
 
 .hero::after {
   content: '';
   position: absolute;
-  inset-block-end: -160px;
-  inset-inline-start: -120px;
-  width: 460px;
-  height: 460px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(148, 200, 204, 0.18) 0%, rgba(148, 200, 204, 0) 70%);
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(227, 14, 48, 0.14) 0%, rgba(227, 14, 48, 0) 55%);
   pointer-events: none;
 }
 
@@ -448,7 +441,7 @@ html[dir="rtl"] .eyebrow {
 }
 
 .hero__title-accent {
-  color: var(--yl-teal);
+  color: var(--yl-red);
   display: block;
 }
 
@@ -564,7 +557,7 @@ html[dir="rtl"] .eyebrow {
   inset-inline-end: -20px;
   width: 280px;
   height: 280px;
-  background: url('../assets/logos/yemen-lab-pattern.svg') repeat;
+  background: url('../assets/logos/yemen-lab-pattern.svg?v=2') repeat;
   background-size: 180px 180px;
   opacity: 0.3;
   pointer-events: none;
@@ -629,7 +622,7 @@ html[dir="rtl"] .eyebrow {
 
 .footer-brand__tagline {
   display: inline-block;
-  color: var(--yl-teal);
+  color: var(--yl-red);
   font-weight: 700;
   font-size: 0.95rem;
   margin-bottom: 0.75rem;
@@ -683,7 +676,7 @@ html[dir="rtl"] .eyebrow {
 }
 
 .footer-contact-item svg {
-  color: var(--yl-teal);
+  color: var(--yl-red);
   flex-shrink: 0;
   margin-top: 3px;
 }
