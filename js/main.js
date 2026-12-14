@@ -56,8 +56,8 @@
         ar: 'كيف يمكنني طلب خدمة السحب المنزلي في صنعاء؟'
       },
       a: {
-        en: 'You can submit a request via our Appointment page choosing "Home Sample Collection", or message us directly on WhatsApp (+967 785 712 799) with your preferred time window and location.',
-        ar: 'يمكنك تقديم طلب عبر صفحة حجز المواعيد واختيار «خدمة السحب المنزلي»، أو مراسلتنا مباشرة عبر واتساب على الرقم (+967 785 712 799) مع تحديد الموعد والموقع.'
+        en: 'You can submit a request via our Appointment page choosing "Home Sample Collection", or message us directly on WhatsApp (+967 777 710 071) with your preferred time window and location.',
+        ar: 'يمكنك تقديم طلب عبر صفحة حجز المواعيد واختيار «خدمة السحب المنزلي»، أو مراسلتنا مباشرة عبر واتساب على الرقم (+967 777 710 071) مع تحديد الموعد والموقع.'
       }
     },
     {

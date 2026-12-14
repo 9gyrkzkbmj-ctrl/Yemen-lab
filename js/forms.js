@@ -6,7 +6,8 @@
 (function (global) {
   'use strict';
 
-  var WHATSAPP_NUMBER = '967785712799';
+  var WHATSAPP_APPOINTMENT_NUMBER = '967777710071';
+  var WHATSAPP_CONTACT_NUMBER = '967781010451';
 
   function setError(input, message) {
     if (!input) return;
@@ -31,8 +32,8 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || '').trim());
   }
 
-  function buildWhatsAppUrl(text) {
-    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  function buildWhatsAppUrl(text, number) {
+    return 'https://wa.me/' + (number || WHATSAPP_CONTACT_NUMBER) + '?text=' + encodeURIComponent(text);
   }
 
   function initContactForm() {
@@ -105,6 +106,7 @@
     if (!form) return;
 
     var nameEl = form.querySelector('[name="fullName"]');
+    var branchSelect = form.querySelector('[name="branch"]');
     var serviceSelect = form.querySelector('[name="serviceType"]');
     var targetSelect = form.querySelector('[name="selection"]');
     var dateInput = form.querySelector('[name="preferredDate"]');
@@ -296,6 +298,9 @@
       var pick = global.YemenLabI18n.pick;
       var nameVal = nameEl ? nameEl.value.trim() : '';
       var phoneVal = phoneInput ? phoneInput.value.trim() : '';
+      var branchLabel = branchSelect && branchSelect.selectedIndex >= 0 && branchSelect.value
+        ? branchSelect.options[branchSelect.selectedIndex].textContent
+        : '';
       var serviceLabel = serviceSelect && serviceSelect.selectedIndex >= 0
         ? serviceSelect.options[serviceSelect.selectedIndex].textContent
         : '';
@@ -311,6 +316,7 @@
         isAr ? 'مختبر يمن لاب — طلب حجز موعد' : 'Yemen Lab — Appointment Request',
         (isAr ? 'الاسم: ' : 'Name: ') + (nameVal || '—'),
         (isAr ? 'رقم الهاتف: ' : 'Phone: ') + (phoneVal || '—'),
+        (isAr ? 'الفرع: ' : 'Branch: ') + (branchLabel || '—'),
         (isAr ? 'نوع الخدمة: ' : 'Service: ') + (serviceLabel || '—')
       ];
       if (selectedLabel) {
@@ -396,7 +402,7 @@
       var lang = global.YemenLabI18n.getLang();
       var valid = true;
 
-      [nameEl, phoneInput, serviceSelect, targetSelect, dateInput, timeEl].forEach(clearError);
+      [nameEl, phoneInput, branchSelect, serviceSelect, targetSelect, dateInput, timeEl].forEach(clearError);
       if (pickerError) pickerError.textContent = '';
 
       if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
@@ -405,6 +411,10 @@
       }
       if (!isValidPhone(phoneInput.value)) {
         setError(phoneInput, lang === 'ar' ? 'يرجى إدخال رقم هاتف صحيح.' : 'Please enter a valid phone number.');
+        valid = false;
+      }
+      if (branchSelect && !branchSelect.value) {
+        setError(branchSelect, lang === 'ar' ? 'يرجى اختيار الفرع.' : 'Please choose a branch.');
         valid = false;
       }
       if (!targetSelect.value && !selectedTestIds.length) {
@@ -427,7 +437,7 @@
       if (!valid) return;
 
       var waText = buildAppointmentDraft(lang);
-      var waUrl = buildWhatsAppUrl(waText);
+      var waUrl = buildWhatsAppUrl(waText, WHATSAPP_APPOINTMENT_NUMBER);
 
       var waPopup = global.open(waUrl, '_blank', 'noopener,noreferrer');
       if (!waPopup) {

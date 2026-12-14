@@ -70,21 +70,22 @@ Yemen-Lab/
 
 ---
 
-## Content & Data Customization
+## Content & Data Management
 
-All content is managed cleanly in local JavaScript files so you can replace demonstration placeholders with confirmed clinic data:
+All content is managed cleanly in local JavaScript files:
 
-- **Doctors (`js/doctors.js`):** Update placeholder specialist profiles with verified doctor names, qualifications, and schedules.
-- **Departments (`js/departments.js`):** Edit department descriptions, clinical services, and linked tests.
-- **Tests & Packages (`js/packages.js`):** Replace `"Price Upon Inquiry"` placeholders and turnaround estimates with confirmed pricing and clinical protocols.
-- **Offers (`js/offers.js`):** Replace demonstration campaigns with active Yemen Lab seasonal promotions.
-- **Translations (`js/translations.js`):** Update or extend English and Arabic UI copy.
+- **Doctors (`js/doctors.js`):** Directory of 14 Yemen Lab specialists & consultants with bilingual credentials, clinical focus areas, and randomized featured rotation on the home page.
+- **Departments (`js/departments.js`):** 8 diagnostic divisions with clinical services and linked tests.
+- **Tests & Packages (`js/packages.js`):** Complete catalog of 291 laboratory tests grouped into 16 interactive category widgets (with pop-up category and test detail modals) plus 9 preventive health packages.
+- **Offers (`js/offers.js`):** Active Yemen Lab seasonal campaigns and promotions.
+- **Translations (`js/translations.js`):** Bilingual Arabic (default, RTL) and English (LTR) dictionary.
 
 ---
 
-## Important Note on Forms
+## Forms & WhatsApp Integration
 
-- **Contact & Appointment Forms (`contact.html`, `appointment.html`):** Perform client-side validation and generate frontend confirmation previews with direct WhatsApp links (`+967 785 712 799`). No data is stored or transmitted to a backend database.
+- **Appointment Form (`appointment.html`):** Includes branch selection (Alsafia St. or Al-Zubairi St.), service/package/doctor selection, and a searchable Multi-Test Picker. On confirmation, it validates locally and opens WhatsApp directly (`+967 777 710 071`) with the pre-filled appointment draft.
+- **Contact Form (`contact.html`):** Validates locally and opens WhatsApp directly (`+967 781 010 451`) with the inquiry message. No data is stored on a backend server.
 
 ---
 

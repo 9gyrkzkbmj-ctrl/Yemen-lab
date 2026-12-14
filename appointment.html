@@ -16,7 +16,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261212">
+  <link rel="stylesheet" href="css/style.css?v=20261214b">
   <link rel="stylesheet" href="css/components.css?v=20261212">
   <link rel="stylesheet" href="css/animations.css?v=20261212">
   <link rel="stylesheet" href="css/responsive.css?v=20261212">
@@ -25,8 +25,8 @@
 <body data-page-title-key="nav.appointment">
   <noscript>
     <div style="background:#14152D;color:#fff;padding:1rem;text-align:center;font-family:sans-serif">Please enable
-      JavaScript to view Yemen Lab. / يرجى تفعيل جافاسكربت لعرض الموقع.<br>WhatsApp / Tel: <a href="tel:+967785712799"
-        style="color:#94C8CC">+967 785 712 799</a></div>
+      JavaScript to view Yemen Lab. / يرجى تفعيل جافاسكربت لعرض الموقع.<br>WhatsApp / Tel: <a href="tel:+967781010451"
+        style="color:#94C8CC">+967 781 010 451</a></div>
   </noscript>
   <div id="site-header-mount"></div>
 
@@ -60,8 +60,19 @@
               <div class="form-field">
                 <label class="form-label" for="a-phone"><span data-i18n="contact.phone">Phone Number</span>
                   <span>*</span></label>
-                <input class="input" id="a-phone" name="phone" type="tel" dir="ltr" placeholder="+967 785 712 799"
+                <input class="input" id="a-phone" name="phone" type="tel" dir="ltr" placeholder="+967 777 710 071"
                   required>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field form-field--full">
+                <label class="form-label" for="a-branch"><span data-i18n="appt.branch">Branch</span>
+                  <span>*</span></label>
+                <select class="select" id="a-branch" name="branch" required>
+                  <option value="" data-i18n="appt.branchPlaceholder">-- Select Branch --</option>
+                  <option value="alsafia" data-i18n="appt.branchAlsafia">Alsafia St. Branch (Main Branch)</option>
+                  <option value="alzubairi" data-i18n="appt.branchZubairi">Al-Zubairi St. Branch</option>
+                </select>
                 <span class="form-error" aria-live="polite"></span>
               </div>
 
@@ -132,7 +143,7 @@
                 <button type="submit" class="btn btn--primary btn--lg" data-i18n="appt.submit">Confirm Appointment
                   Request</button>
                 <a class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener noreferrer"
-                  href="https://wa.me/967785712799" data-i18n="common.whatsapp">WhatsApp Us</a>
+                  href="https://wa.me/967777710071" data-i18n="common.whatsapp">WhatsApp Us</a>
               </div>
             </div>
           </form>
@@ -143,16 +154,16 @@
 
   <div id="site-footer-mount"></div>
 
-  <script defer src="js/translations.js?v=20261212e"></script>
+  <script defer src="js/translations.js?v=20261214b"></script>
   <script defer src="js/filters.js?v=20261212"></script>
   <script defer src="js/departments.js?v=20261212"></script>
-  <script defer src="js/doctors.js?v=20261212"></script>
+  <script defer src="js/doctors.js?v=20261213"></script>
   <script defer src="js/packages.js?v=20261212"></script>
   <script defer src="js/offers.js?v=20261212"></script>
-  <script defer src="js/forms.js?v=20261212"></script>
+  <script defer src="js/forms.js?v=20261214b"></script>
   <script defer src="js/animations.js?v=20261212"></script>
-  <script defer src="js/navigation.js?v=20261212"></script>
-  <script defer src="js/main.js?v=20261212"></script>
+  <script defer src="js/navigation.js?v=20261214"></script>
+  <script defer src="js/main.js?v=20261214"></script>
 </body>
 
 </html>

@@ -199,9 +199,11 @@ ol {
   inset-inline-end: -40px;
   width: 340px;
   height: 340px;
-  background: url('../assets/logos/yemen-lab-pattern.svg?v=2') repeat;
-  background-size: 200px 200px;
-  opacity: 0.55;
+  background: url('../assets/logos/yemen-lab-pattern.svg?v=3') repeat;
+  background-size: 220px 220px;
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(circle at center, #000 20%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 20%, transparent 72%);
   pointer-events: none;
 }
 
@@ -557,9 +559,11 @@ html[dir="rtl"] .eyebrow {
   inset-inline-end: -20px;
   width: 280px;
   height: 280px;
-  background: url('../assets/logos/yemen-lab-pattern.svg?v=2') repeat;
-  background-size: 180px 180px;
-  opacity: 0.3;
+  background: url('../assets/logos/yemen-lab-pattern.svg?v=3') repeat;
+  background-size: 200px 200px;
+  opacity: 0.35;
+  -webkit-mask-image: radial-gradient(circle at center, #000 20%, transparent 72%);
+  mask-image: radial-gradient(circle at center, #000 20%, transparent 72%);
   pointer-events: none;
 }
 

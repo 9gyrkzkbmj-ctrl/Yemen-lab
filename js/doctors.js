@@ -252,6 +252,330 @@
         ]
       },
       availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'amr-al-khurasani',
+      initials: { en: 'AK', ar: 'ع.خ' },
+      departmentId: 'clinical-chemistry',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Psychiatry & Addiction Treatment',
+        ar: 'الطب النفسي وعلاج الإدمان'
+      },
+      name: {
+        en: 'Dr. Amr Ahmed Al-Khurasani',
+        ar: 'د / عمرو أحمد الخرساني'
+      },
+      title: {
+        en: 'Consultant Psychiatrist • General Director of Al-Ta\'afi Hospital • Head of Psychiatry, Al-Hikma University',
+        ar: 'استشاري وأخصائي الطب النفسي وعلاج الإدمان • المدير العام لمستشفى التعافي • رئيس قسم الطب النفسي بجامعة الحكمة'
+      },
+      shortBio: {
+        en: 'Consultant in Psychiatry & Addiction Treatment, General Director of Al-Ta\'afi Hospital, Head of Psychiatry at Al-Hikma University, and Head of the Forensic Psychiatry Committee.',
+        ar: 'استشاري وأخصائي الطب النفسي وعلاج الإدمان، المدير العام لمستشفى التعافي، رئيس لجنة الطب النفسي الشرعي، ورئيس قسم الطب النفسي بجامعة الحكمة.'
+      },
+      fullBio: {
+        en: 'Dr. Amr Ahmed Al-Khurasani is a graduate of the Faculty of Medicine & Health Sciences at Sana\'a University. He serves as General Director of Al-Ta\'afi Hospital for Psychiatry and Addiction, Head of the Forensic Psychiatry Committee at the Attorney General\'s Office, Vice President of Al-Ihsan Center, Head of the Psychiatry Department at Al-Hikma University, Vice Head of Psychiatry at 21 September University, and former Medical Director of Al-Amal Psychiatric Hospital and Al-Mustawsaf Al-Awwal.',
+        ar: 'الدكتور عمرو أحمد الخرساني خريج كلية الطب والعلوم الصحية بجامعة صنعاء، يشغل منصب المدير العام لمستشفى التعافي للطب النفسي والإدمان، ورئيس لجنة الطب النفسي الشرعي في مكتب النائب العام، ونائب رئيس مركز الإحسان، ورئيس قسم الطب النفسي بجامعة الحكمة، ونائب رئيس قسم الطب النفسي بجامعة 21 سبتمبر، والمدير الطبي السابق لمستشفى الأمل للأمراض النفسية والمستوصف الأول.'
+      },
+      focusAreas: {
+        en: [
+          'Diagnosis and treatment of psychiatric and mood disorders (including bipolar, psychotic, and behavioral disorders)',
+          'Addiction treatment, substance use disorders, and psychological rehabilitation',
+          'Management of sleep disorders and chronic insomnia',
+          'Psychological assessment for children and adolescents, plus remote consultations'
+        ],
+        ar: [
+          'تشخيص وعلاج الاضطرابات النفسية واضطرابات المزاج (مثل اضطراب ثنائي القطب والاضطرابات الذهانية والسلوكية)',
+          'علاج الإدمان واضطرابات استخدام المواد والتأهيل النفسي',
+          'علاج اضطرابات النوم والأرق المزمن',
+          'التقييم النفسي للأطفال والمراهقين، والاستشارات النفسية عن بُعد'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'waleed-ghailan',
+      initials: { en: 'WG', ar: 'و.غ' },
+      departmentId: 'histopathology',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'General, Oncologic & Laparoscopic Surgery',
+        ar: 'الجراحة العامة وجراحة الأورام والمناظير'
+      },
+      name: {
+        en: 'Dr. Waleed Ghailan',
+        ar: 'د / وليد غيلان'
+      },
+      title: {
+        en: 'PhD (Assiut, 2011) • Head of Surgery, UST • Director of Arab Board for General Surgery',
+        ar: 'دكتوراه الجراحة العامة (أسيوط) • رئيس قسم الجراحة بجامعة العلوم والتكنولوجيا • مدير البورد العربي للجراحة'
+      },
+      shortBio: {
+        en: 'Consultant in General, Oncologic & Laparoscopic Surgery, Head of Surgery at UST Faculty of Medicine, and Director of the Arab Board for General Surgery at Sana\'a University Hospital.',
+        ar: 'استشاري جراحة عامة وجراحة أورام وجراحة مناظير، رئيس قسم الجراحة بجامعة العلوم والتكنولوجيا ومدير البورد العربي للجراحة العامة بمستشفى جامعة صنعاء.'
+      },
+      fullBio: {
+        en: 'Dr. Waleed Ghailan holds a PhD in General Surgery from Assiut University (2011), a Master\'s degree in General Surgery from Ain Shams University (2006), and an MBBS from Sana\'a University (2002). He serves as Head of the Surgery Department at the University of Science and Technology Faculty of Medicine and Director of the Arab Board for General Surgery at Sana\'a University Hospital.',
+        ar: 'الدكتور وليد غيلان حاصل على دكتوراه في الجراحة العامة من جامعة أسيوط (2011)، وماجستير في الجراحة العامة من جامعة عين شمس (2006)، وبكالوريوس الطب والجراحة من جامعة صنعاء (2002). يشغل منصب رئيس قسم الجراحة في كلية الطب بجامعة العلوم والتكنولوجيا ومدير البورد العربي للجراحة العامة في مستشفى جامعة صنعاء.'
+      },
+      focusAreas: {
+        en: [
+          'General, oncologic, and laparoscopic surgical consultations',
+          'Comprehensive surgical diagnosis and integrated operative treatment plans'
+        ],
+        ar: [
+          'الجراحة العامة والمناظير وجراحة الأورام',
+          'تقديم الاستشارات الطبية والتشخيص والعلاج المتكامل'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'mohammed-al-dhafri',
+      initials: { en: 'MD', ar: 'م.ظ' },
+      departmentId: 'clinical-chemistry',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Hepatology, Gastroenterology & GI Endoscopy',
+        ar: 'أمراض الكبد والجهاز الهضمي ومناظير الجهاز الهضمي'
+      },
+      name: {
+        en: 'Dr. Mohammed Al-Dhafri',
+        ar: 'د / محمد الظفري'
+      },
+      title: {
+        en: 'PhD & Professor at Faculty of Medicine • Assistant Professor (21 September University)',
+        ar: 'دكتوراه وأستاذ في كلية الطب • أستاذ مساعد بكلية الطب بجامعة 21 سبتمبر'
+      },
+      shortBio: {
+        en: 'Consultant in Hepatology, Gastroenterology & GI Endoscopy, PhD and Faculty of Medicine Professor diagnosing H. pylori, ulcers, esophageal disorders, and GI tumors.',
+        ar: 'استشاري أمراض الكبد والجهاز الهضمي ومناظير الجهاز الهضمي، حاصل على الدكتوراه وأستاذ بكلية الطب بجامعة 21 سبتمبر.'
+      },
+      fullBio: {
+        en: 'Dr. Mohammed Al-Dhafri is a Consultant in Hepatology, Gastroenterology, and GI Endoscopy holding a PhD and academic professorship, serving as Assistant Professor at the Faculty of Medicine, 21 September University. He offers specialized hepatology, diagnostic endoscopy, and comprehensive internal medicine care.',
+        ar: 'الدكتور محمد الظفري استشاري أمراض الكبد والجهاز الهضمي ومناظير الجهاز الهضمي، حاصل على درجة الدكتوراه وأستاذ مساعد في كلية الطب بجامعة 21 سبتمبر، ويقدم رعاية متخصصة في أمراض الكبد والمناظير والطب الباطني.'
+      },
+      focusAreas: {
+        en: [
+          'Specialized diagnosis and treatment of liver and gastrointestinal diseases',
+          'Diagnostic and therapeutic gastrointestinal endoscopy',
+          'H. pylori infection, gastric and duodenal ulcers, esophageal disorders, GI tumors, and IBD',
+          'Comprehensive internal medicine consultations'
+        ],
+        ar: [
+          'أمراض الكبد والجهاز الهضمي: تشخيص وعلاج متخصص',
+          'مناظير الجهاز الهضمي التشخيصية والعلاجية',
+          'حالات جرثومة المعدة، قرح المعدة والاثني عشر، أمراض المريء، أورام الجهاز الهضمي، والتهاب الأمعاء',
+          'الطب الباطني: رعاية شاملة لمختلف الحالات الطبية الباطنية'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'kamal-al-suroori',
+      initials: { en: 'KS', ar: 'ك.س' },
+      departmentId: 'hematology',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Pediatrics, Neonatology & Premature Care',
+        ar: 'طب الأطفال وحديثي الولادة والخدج'
+      },
+      name: {
+        en: 'Dr. Kamal Al-Suroori',
+        ar: 'د / كمال السروري'
+      },
+      title: {
+        en: 'Consultant Pediatrician & Neonatologist',
+        ar: 'استشاري طب الأطفال وحديثي الولادة والخدج'
+      },
+      shortBio: {
+        en: 'Consultant in Pediatrics, Neonatology & Premature Care specializing in pediatric malnutrition, hematology, congenital urinary/GI anomalies, endocrinology, and pediatric cardiology.',
+        ar: 'استشاري طب الأطفال وحديثي الولادة والخدج، متخصص في سوء التغذية وأمراض الدم والتشوهات الخلقية والغدد الصماء وأمراض قلب الأطفال.'
+      },
+      fullBio: {
+        en: 'Dr. Kamal Al-Suroori is a Consultant in Pediatrics, Neonatology, and Premature Care. His clinical focus covers malnutrition, newborn and premature infant care, pediatric blood disorders, circumcision, congenital urinary tract and gastrointestinal anomalies, pediatric endocrinology, and pediatric heart conditions.',
+        ar: 'الدكتور كمال السروري استشاري طب الأطفال وحديثي الولادة والخدج، متخصص في سوء التغذية، حديثي الولادة والخدج، أمراض دم الأطفال، ختان الأطفال، تشوهات الجهاز البولي والهضمي، أمراض الغدد الصماء للأطفال، وأمراض قلب الأطفال.'
+      },
+      focusAreas: {
+        en: [
+          'Neonatology, premature infants, and newborn clinical care',
+          'Pediatric malnutrition and growth disorders',
+          'Pediatric hematology and congenital urinary & GI anomalies',
+          'Pediatric endocrinology, pediatric cardiology, and circumcision'
+        ],
+        ar: [
+          'حديثي الولادة والخدج ورعاية المواليد',
+          'سوء التغذية وأمراض الغدد الصماء للأطفال',
+          'أمراض دم الأطفال وتشوهات الجهاز البولي والهضمي',
+          'أمراض قلب الأطفال وختان الأطفال'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'amal-al-asouli',
+      initials: { en: 'AC', ar: 'آ.ع' },
+      departmentId: 'hormonal-testing',
+      badge: { en: 'Senior Consultant', ar: 'استشارية أولى' },
+      specialization: {
+        en: 'Obstetrics, Gynecology & Infertility',
+        ar: 'جراحة النساء والتوليد والعقم'
+      },
+      name: {
+        en: 'Dr. Amal Abdulrahman Al-Asouli',
+        ar: 'د / آمال عبدالرحمن العسولي'
+      },
+      title: {
+        en: 'Senior Consultant in Obstetrics, Gynecology & Infertility',
+        ar: 'استشارية أولى في أمراض وجراحة النساء والتوليد والعقم'
+      },
+      shortBio: {
+        en: 'Senior Consultant in Obstetrics, Gynecology & Infertility specializing in prenatal/fetal care, high-risk pregnancies, infertility, hormonal disorders, family planning, and ultrasound.',
+        ar: 'استشارية أولى في أمراض وجراحة النساء والتوليد والعقم، متخصصة في متابعة الحمل الحرج والولادة والهرمونات وطب الأم والجنين والأشعة التلفزيونية.'
+      },
+      fullBio: {
+        en: 'Dr. Amal Abdulrahman Al-Asouli is a Senior Consultant in Obstetrics, Gynecology, and Infertility, recognized for diagnostic precision and objective clinical care across maternal-fetal medicine, high-risk obstetrics, gynecological urology, reproductive endocrinology, gynecologic oncology, and family planning procedures.',
+        ar: 'الدكتورة آمال عبدالرحمن العسولي استشارية أولى في أمراض وجراحة النساء والتوليد والعقم، تتميز بالدقة والموضوعية في التشخيص والعلاج، وتغطي متابعة الحمل والولادة، طب الأم والجنين، جراحة الجهاز البولي النسائية، الغدد الصماء التناسلية، ووسائل تنظيم الأسرة.'
+      },
+      focusAreas: {
+        en: [
+          'Pregnancy & delivery follow-up, cesarean sections, gestational diabetes, hypertension & preeclampsia',
+          'Infertility treatment, hormonal & menstrual disorders, and reproductive endocrinology',
+          'Early detection of fetal anomalies, maternal-fetal medicine, and pelvic ultrasound',
+          'Family planning: IUD and contraceptive implant insertion/removal; gynecological urology & oncology'
+        ],
+        ar: [
+          'متابعة الحمل والولادة، القيصريات، تسمم الحمل، وسكر وضغط واضطرابات القلب للحوامل',
+          'علاج تأخر الحمل والإنجاب، اضطرابات الهرمونات والدورة الشهرية، والغدد الصماء التناسلية',
+          'الكشف المبكر لتشوهات الجنين، طب الأم والجنين، والأشعة التلفزيونية',
+          'تركيب وخلع اللولب والغرسات وتنظيم الأسرة، جراحة الجهاز البولي النسائية وأورام النساء'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'mohammed-al-sabbari',
+      initials: { en: 'MS', ar: 'م.ص' },
+      departmentId: 'parasitology',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Urology, Kidney Surgery, Andrology & Infertility',
+        ar: 'جراحة الكلى والمسالك البولية والذكورة والعقم'
+      },
+      name: {
+        en: 'Dr. Mohammed Al-Sabbari',
+        ar: 'د / محمد الصباري'
+      },
+      title: {
+        en: 'Consultant Urologist • Head of Department Staff, Al-Thawra Hospital (Sana\'a)',
+        ar: 'استشاري جراحة الكلى والمسالك البولية والذكورة والعقم • رئيس هيئة قسم بمستشفى الثورة بصنعاء'
+      },
+      shortBio: {
+        en: 'Consultant in Urology, Kidney Surgery, Andrology & Infertility and Head of Department Staff at Al-Thawra Hospital in Sana\'a.',
+        ar: 'استشاري جراحة الكلى والمسالك البولية والذكورة والعقم، ورئيس هيئة قسم بمستشفى الثورة بصنعاء.'
+      },
+      fullBio: {
+        en: 'Dr. Mohammed Al-Sabbari is a Consultant in Urology, Kidney Surgery, Andrology, and Infertility, serving as Head of Department Staff at Al-Thawra Hospital in Sana\'a. He specializes in urinary tract infections, endoscopic stone lithotripsy and extraction, prostate disorders, male infertility, and varicocele surgery.',
+        ar: 'الدكتور محمد الصباري استشاري جراحة الكلى والمسالك البولية والذكورة والعقم، ورئيس هيئة قسم مستشفى الثورة بصنعاء، متخصص في أمراض الكلى والمسالك البولية ومناظير الحصوات والبروستاتا وأمراض الذكورة والعقم.'
+      },
+      focusAreas: {
+        en: [
+          'Diagnosis and treatment of kidney diseases and urinary tract infections',
+          'Lithotripsy and extraction of kidney, ureter, and bladder stones (including endoscopy)',
+          'Prostate disorders and voiding dysfunction',
+          'Andrology, male infertility, fertility, and varicocele repair'
+        ],
+        ar: [
+          'تشخيص وعلاج أمراض الكلى والتهابات المسالك البولية',
+          'تفتيت واستخراج حصوات الكلى والحالب والمثانة (بما في ذلك المناظير)',
+          'علاج مشكلات البروستاتا واضطرابات التبول',
+          'أمراض الذكورة والعقم والخصوبة، وإزالة دوالي الخصية'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'fahmiyah',
+      initials: { en: 'FH', ar: 'ف.م' },
+      departmentId: 'hormonal-testing',
+      badge: { en: 'Consultant', ar: 'استشارية' },
+      specialization: {
+        en: 'Obstetrics & Gynecology',
+        ar: 'أمراض النساء والتوليد'
+      },
+      name: {
+        en: 'Dr. Fahmiyah',
+        ar: 'د / فهمية'
+      },
+      title: {
+        en: 'Consultant OB/GYN • Medical Director, Al-Um Specialist Hospital (Sana\'a)',
+        ar: 'استشارية نسائية وتوليد • المدير الطبي لمستشفى الأم التخصصي بصنعاء'
+      },
+      shortBio: {
+        en: 'Consultant in Obstetrics & Gynecology, Medical Director at Al-Um Specialist Hospital in Sana\'a, and Sana\'a University Faculty of Medicine graduate with Al-Sabeen Hospital experience.',
+        ar: 'استشارية أمراض النساء والتوليد، تشغل منصب المدير الطبي في مستشفى الأم التخصصي بصنعاء، وخريجة كلية الطب بجامعة صنعاء بخبرة مرتبطة بمستشفى السبعين.'
+      },
+      fullBio: {
+        en: 'Dr. Fahmiyah is a Consultant in Obstetrics and Gynecology and Medical Director at Al-Um Specialist Hospital in Sana\'a. A graduate of Sana\'a University Faculty of Medicine with clinical experience linked to Al-Sabeen Hospital, she manages normal and high-risk pregnancies, infertility, recurrent miscarriage, PCOS, and general gynecology.',
+        ar: 'الدكتورة فهمية استشارية أمراض النساء والتوليد والمدير الطبي في مستشفى الأم التخصصي بصنعاء، خريجة كلية الطب بجامعة صنعاء ولها خبرة عمل مرتبطة بمستشفى السبعين في صنعاء، وتقدم رعاية متكاملة لصحة المرأة والحمل والخصوبة.'
+      },
+      focusAreas: {
+        en: [
+          'Normal and high-risk pregnancy monitoring, periodic checkups, and normal/cesarean deliveries',
+          'Infertility evaluation and ovulation induction plans',
+          'Recurrent miscarriage: medical & genetic workup and pregnancy stabilization protocols',
+          'Menstrual irregularities, PCOS, hormonal imbalance, fibroids, ovarian cysts, and family planning'
+        ],
+        ar: [
+          'متابعة الحمل الطبيعي والحرج والفحوصات الدورية والإشراف على الولادات الطبيعية والقيصرية',
+          'تشخيص وعلاج تأخر الإنجاب والعقم وخطط تنشيط التبويض',
+          'تقييم الأسباب الطبية والوراثية لحالات الإجهاض المتكرر وبروتوكولات تثبيت الحمل',
+          'اضطرابات الدورة الشهرية وتكيس المبايض والخلل الهرموني والأورام الليفية وأكياس المبايض وتنظيم الأسرة'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
+    },
+    {
+      id: 'bassam-al-azair',
+      initials: { en: 'BA', ar: 'ب.ع' },
+      departmentId: 'clinical-chemistry',
+      badge: { en: 'Consultant', ar: 'استشاري' },
+      specialization: {
+        en: 'Nephrology & Renal Internal Medicine',
+        ar: 'أمراض وباطنية الكلى'
+      },
+      name: {
+        en: 'Dr. Bassam Al-Azair',
+        ar: 'د / بسام العزير'
+      },
+      title: {
+        en: 'Consultant in Nephrology & Internal Kidney Diseases',
+        ar: 'استشاري أمراض وباطنية الكلى'
+      },
+      shortBio: {
+        en: 'Consultant in Nephrology & Renal Internal Medicine managing chronic kidney disease, diabetic nephropathy, hypertension/cardiac renal care, dialysis, and kidney transplant evaluation.',
+        ar: 'استشاري أمراض وباطنية الكلى، يتابع حالات أمراض الكلى المزمنة والفشل الكلوي السكري والغسيل الكلوي وزراعة الكلى.'
+      },
+      fullBio: {
+        en: 'Dr. Bassam Al-Azair is a Consultant in Nephrology and Internal Kidney Diseases. His clinical care focuses on chronic kidney disease follow-up, renal management for hypertension and cardiac patients, diabetic nephropathy, dialysis monitoring, autoimmune nephritis, and pre/post-transplant evaluation.',
+        ar: 'الدكتور بسام العزير استشاري أمراض وباطنية الكلى، يقدم متابعة تخصصية لأمراض الكلى ومرضى الضغط والقلب والفشل الكلوي السكري وحالات الغسيل الكلوي والتهابات الكلى المناعية وتقييم مرضى زراعة الكلى.'
+      },
+      focusAreas: {
+        en: [
+          'Follow-up of acute and chronic kidney diseases',
+          'Renal internal medicine for hypertension and cardiac patients',
+          'Diabetic kidney failure and autoimmune glomerulonephritis',
+          'Dialysis monitoring and kidney transplant patient evaluation'
+        ],
+        ar: [
+          'متابعة أمراض الكلى ومرضى الضغط والقلب',
+          'متابعة مرضى الفشل الكلوي السكري',
+          'متابعة حالات الغسيل الكلوي والتهابات الكلى المناعية',
+          'تقييم ومتابعة مرضى زراعة الكلى'
+        ]
+      },
+      availability: { en: 'By Appointment via Yemen Lab Reception', ar: 'بحجز مسبق عبر استقبال يمن لاب' }
     }
   ];
 
@@ -279,11 +603,26 @@
     );
   }
 
+  var homeFeaturedDoctors = null;
+
+  function pickHomeDoctors() {
+    if (homeFeaturedDoctors) return homeFeaturedDoctors;
+    var pool = DOCTORS.slice();
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = pool[i];
+      pool[i] = pool[j];
+      pool[j] = tmp;
+    }
+    homeFeaturedDoctors = pool.slice(0, 3);
+    return homeFeaturedDoctors;
+  }
+
   function renderHomeDoctors() {
     var container = document.getElementById('home-doctors-grid');
     if (!container) return;
     var lang = global.YemenLabI18n.getLang();
-    container.innerHTML = DOCTORS.slice(0, 3).map(function (doc) {
+    container.innerHTML = pickHomeDoctors().map(function (doc) {
       return renderDoctorCard(doc, lang);
     }).join('');
   }
