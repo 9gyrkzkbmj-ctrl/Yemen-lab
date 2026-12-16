@@ -1213,7 +1213,6 @@
         '<span class="badge badge--teal">' + getCategoryName(pkg.categoryId, lang) + '</span>' +
         (pkg.discountBadge ? '<span class="badge badge--red">' + pick(pkg.discountBadge, lang) + '</span>' : '') +
         '</div>' +
-        '<h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:0.85rem;">' + pick(pkg.name, lang) + '</h2>' +
         '<p style="color:var(--yl-muted-dark);margin-bottom:1.5rem;">' + pick(pkg.desc, lang) + '</p>' +
         '<h3 style="font-size:1.15rem;margin-bottom:0.75rem;">' + t('packages.includedTests', lang) + '</h3>' +
         '<ul class="package-card__tests" style="margin-bottom:1.5rem;">' + testsHtml + '</ul>' +

@@ -305,7 +305,6 @@
         '<div class="split-layout">' +
           '<div>' +
             '<span class="eyebrow">' + t('home.deptsEyebrow', lang) + '</span>' +
-            '<h2 class="section-title">' + pick(dept.name, lang) + '</h2>' +
             '<p class="section-lead" style="margin-bottom:1.5rem;">' + pick(dept.fullDesc, lang) + '</p>' +
             '<h3 style="font-size:1.25rem;margin-bottom:0.85rem;">' + t('depts.servicesTitle', lang) + '</h3>' +
             '<ul class="package-card__tests" style="margin-bottom:2rem;">' + servicesHtml + '</ul>' +

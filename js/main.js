@@ -86,8 +86,8 @@
         ar: 'أين يقع مختبر يمن لاب وما هي ساعات العمل؟'
       },
       a: {
-        en: 'Yemen Lab is located on Alsafia Street, Sana\'a, Yemen. We welcome visitors Saturday through Thursday from 7:30 AM to 9:00 PM, with pre-booked and urgent support on Fridays.',
-        ar: 'يقع مختبر يمن لاب في شارع الصافية، صنعاء، اليمن. نستقبلكم من السبت إلى الخميس من الساعة 7:30 صباحاً حتى 9:00 مساءً، ويوم الجمعة للحالات الطارئة والحجز المسبق.'
+        en: 'Yemen Lab has two branches in Sana\'a: Alsafia Branch (Alsafia, Abu Dhabi St., above Al-Kuraimi Bank) and Al-Zubairi Branch (Al-Zubairi St., In front of Gaza Roundabout Bridge (formerly KFC), next to Adhban Building). We are open 24 hours, except Thursday and Friday until 11:00 PM.',
+        ar: 'يتواجد مختبر يمن لاب في صنعاء عبر فرع الصافية (الصافية شارع ابوظبي فوق بنك الكريمي) وفرع الزبيري (شارع الزبيري امام جسر جولة غزة( كنتاكي سابقا) بجوار عمارة عذبان). نعمل على مدار 24 ساعة ما عدا الخميس والجمعة حتى الساعة 11:00 مساءً.'
       }
     }
   ];

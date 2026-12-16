@@ -8,6 +8,7 @@
     {
       id: 'akram-al-hajj',
       initials: { en: 'AH', ar: 'أ.ح' },
+      branchId: 'alzubairi',
       departmentId: 'clinical-chemistry',
       badge: { en: 'Senior Consultant', ar: 'استشاري أول' },
       specialization: {
@@ -47,6 +48,7 @@
     {
       id: 'ashjan-al-wazir',
       initials: { en: 'AW', ar: 'أ.و' },
+      branchId: 'alzubairi',
       departmentId: 'hormonal-testing',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -86,6 +88,7 @@
     {
       id: 'mohammed-aqlan',
       initials: { en: 'MA', ar: 'م.ع' },
+      branchId: 'alzubairi',
       departmentId: 'hematology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -131,6 +134,7 @@
     {
       id: 'tahani-al-absi',
       initials: { en: 'TA', ar: 'ت.ع' },
+      branchId: 'alzubairi',
       departmentId: 'histopathology',
       badge: { en: 'Specialist', ar: 'أخصائي' },
       specialization: {
@@ -170,6 +174,7 @@
     {
       id: 'ali-al-ashwal',
       initials: { en: 'AA', ar: 'ع.أ' },
+      branchId: 'alzubairi',
       departmentId: 'immunology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -211,6 +216,7 @@
     {
       id: 'maher-ghaith',
       initials: { en: 'MG', ar: 'م.غ' },
+      branchId: 'alzubairi',
       departmentId: 'microbiology',
       badge: { en: 'Senior Specialist', ar: 'أخصائي أول' },
       specialization: {
@@ -256,6 +262,7 @@
     {
       id: 'amr-al-khurasani',
       initials: { en: 'AK', ar: 'ع.خ' },
+      branchId: 'alzubairi',
       departmentId: 'clinical-chemistry',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -297,6 +304,7 @@
     {
       id: 'waleed-ghailan',
       initials: { en: 'WG', ar: 'و.غ' },
+      branchId: 'alzubairi',
       departmentId: 'histopathology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -334,6 +342,7 @@
     {
       id: 'mohammed-al-dhafri',
       initials: { en: 'MD', ar: 'م.ظ' },
+      branchId: 'alsafia',
       departmentId: 'clinical-chemistry',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -375,6 +384,7 @@
     {
       id: 'kamal-al-suroori',
       initials: { en: 'KS', ar: 'ك.س' },
+      branchId: 'alsafia',
       departmentId: 'hematology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -416,6 +426,7 @@
     {
       id: 'amal-al-asouli',
       initials: { en: 'AC', ar: 'آ.ع' },
+      branchId: 'alsafia',
       departmentId: 'hormonal-testing',
       badge: { en: 'Senior Consultant', ar: 'استشارية أولى' },
       specialization: {
@@ -457,6 +468,7 @@
     {
       id: 'mohammed-al-sabbari',
       initials: { en: 'MS', ar: 'م.ص' },
+      branchId: 'alsafia',
       departmentId: 'parasitology',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -497,7 +509,8 @@
     },
     {
       id: 'fahmiyah',
-      initials: { en: 'FH', ar: 'ف.م' },
+      initials: { en: 'FT', ar: 'ف.ت' },
+      branchId: 'alsafia',
       departmentId: 'hormonal-testing',
       badge: { en: 'Consultant', ar: 'استشارية' },
       specialization: {
@@ -505,8 +518,8 @@
         ar: 'أمراض النساء والتوليد'
       },
       name: {
-        en: 'Dr. Fahmiyah',
-        ar: 'د / فهمية'
+        en: 'Dr. Fahmiyah Al-Tuwaiti',
+        ar: 'د / فهمية التويتي'
       },
       title: {
         en: 'Consultant OB/GYN • Medical Director, Al-Um Specialist Hospital (Sana\'a)',
@@ -539,6 +552,7 @@
     {
       id: 'bassam-al-azair',
       initials: { en: 'BA', ar: 'ب.ع' },
+      branchId: 'alsafia',
       departmentId: 'clinical-chemistry',
       badge: { en: 'Consultant', ar: 'استشاري' },
       specialization: {
@@ -579,26 +593,54 @@
     }
   ];
 
+  var BRANCHES = [
+    { id: 'alsafia', label: { en: 'Alsafia Branch', ar: 'فرع الصافية' } },
+    { id: 'alzubairi', label: { en: 'Al-Zubairi Branch', ar: 'فرع الزبيري' } }
+  ];
+
+  function getBranchLabel(branchId, lang) {
+    var b = BRANCHES.find(function (item) { return item.id === branchId; });
+    return b ? global.YemenLabI18n.pick(b.label, lang) : '';
+  }
+
+  function formatTitleLines(titleText) {
+    return String(titleText || '')
+      .split(/\s*•\s*/)
+      .filter(Boolean)
+      .map(function (line) {
+        return '<span style="display:block;line-height:1.6;">' + line + '</span>';
+      })
+      .join('');
+  }
+
   function renderDoctorCard(doc, lang) {
     var pick = global.YemenLabI18n.pick;
     var t = global.YemenLabI18n.t;
+    var branchLabel = getBranchLabel(doc.branchId, lang);
+    var branchClass = doc.branchId === 'alsafia' ? 'badge--red' : 'badge--teal';
     return (
       '<article class="card doctor-card reveal is-visible">' +
-        '<div class="doctor-card__avatar">' +
-          '<div class="doctor-card__monogram" aria-hidden="true">' + pick(doc.initials, lang) + '</div>' +
-          '<span class="badge badge--teal">' + pick(doc.badge, lang) + '</span>' +
-        '</div>' +
-        '<div class="doctor-card__body">' +
-          '<div class="doctor-card__spec">' + pick(doc.specialization, lang) + '</div>' +
-          '<h3 class="card__title">' + pick(doc.name, lang) + '</h3>' +
-          '<div class="doctor-card__meta">' + pick(doc.title, lang) + '</div>' +
-          '<p class="card__text">' + pick(doc.shortBio, lang) + '</p>' +
-          '<div class="card__footer">' +
-            '<a class="btn btn--outline btn--sm" href="doctor-details.html?id=' + encodeURIComponent(doc.id) + '">' +
-              t('common.viewProfile', lang) +
-            '</a>' +
-          '</div>' +
-        '</div>' +
+      '<div class="doctor-card__avatar">' +
+      '<div class="doctor-card__monogram" aria-hidden="true">' + pick(doc.initials, lang) + '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:flex-end;">' +
+      '<span class="badge ' + branchClass + '">' + branchLabel + '</span>' +
+      '<span class="badge badge--teal">' + pick(doc.badge, lang) + '</span>' +
+      '</div>' +
+      '</div>' +
+      '<div class="doctor-card__body">' +
+      '<div class="doctor-card__spec">' + pick(doc.specialization, lang) + '</div>' +
+      '<h3 class="card__title">' + pick(doc.name, lang) + '</h3>' +
+      '<div class="doctor-card__meta" style="display:flex;flex-direction:column;gap:0.2rem;">' + formatTitleLines(pick(doc.title, lang)) + '</div>' +
+      '<p class="card__text">' + pick(doc.shortBio, lang) + '</p>' +
+      '<div class="card__footer">' +
+      '<a class="btn btn--outline btn--sm" href="doctor-details.html?id=' + encodeURIComponent(doc.id) + '">' +
+      t('common.viewProfile', lang) +
+      '</a>' +
+      '<a class="btn btn--primary btn--sm" href="appointment.html?doctor=' + encodeURIComponent(doc.id) + '&branch=' + encodeURIComponent(doc.branchId) + '">' +
+      t('common.bookNow', lang) +
+      '</a>' +
+      '</div>' +
+      '</div>' +
       '</article>'
     );
   }
@@ -632,6 +674,7 @@
     if (!grid) return;
 
     var searchInput = document.getElementById('doctor-search');
+    var branchSelect = document.getElementById('doctor-branch-filter');
     var specSelect = document.getElementById('doctor-spec-filter');
     var deptSelect = document.getElementById('doctor-dept-filter');
     var sortSelect = document.getElementById('doctor-sort');
@@ -641,6 +684,15 @@
       var lang = global.YemenLabI18n.getLang();
       var pick = global.YemenLabI18n.pick;
       var t = global.YemenLabI18n.t;
+
+      if (branchSelect) {
+        var curBranch = branchSelect.value;
+        branchSelect.innerHTML = '<option value="">' + (lang === 'ar' ? 'جميع الفروع' : 'All Branches') + '</option>' +
+          BRANCHES.map(function (b) {
+            return '<option value="' + b.id + '">' + pick(b.label, lang) + '</option>';
+          }).join('');
+        branchSelect.value = curBranch;
+      }
 
       if (specSelect) {
         var curSpec = specSelect.value;
@@ -678,11 +730,13 @@
       var pick = global.YemenLabI18n.pick;
       var t = global.YemenLabI18n.t;
       var query = searchInput ? searchInput.value : '';
+      var branchVal = branchSelect ? branchSelect.value : '';
       var specVal = specSelect ? specSelect.value : '';
       var deptVal = deptSelect ? deptSelect.value : '';
       var sortVal = sortSelect ? sortSelect.value : 'name';
 
       var filtered = DOCTORS.filter(function (doc) {
+        var branchMatch = !branchVal || doc.branchId === branchVal;
         var specMatch = !specVal || doc.specialization.en === specVal;
         var deptMatch = !deptVal || doc.departmentId === deptVal;
         var fields = [
@@ -690,12 +744,14 @@
           pick(doc.name, 'ar'),
           pick(doc.specialization, 'en'),
           pick(doc.specialization, 'ar'),
+          getBranchLabel(doc.branchId, 'en'),
+          getBranchLabel(doc.branchId, 'ar'),
           pick(doc.title, 'en'),
           pick(doc.title, 'ar'),
           pick(doc.shortBio, lang),
           pick(doc.focusAreas, lang).join(' ')
         ];
-        return specMatch && deptMatch && global.YemenLabFilters.matchesQuery(fields, query);
+        return branchMatch && specMatch && deptMatch && global.YemenLabFilters.matchesQuery(fields, query);
       });
 
       filtered = global.YemenLabFilters.sortByLocale(filtered, function (item) {
@@ -713,12 +769,14 @@
     }
 
     if (searchInput) searchInput.addEventListener('input', render);
+    if (branchSelect) branchSelect.addEventListener('change', render);
     if (specSelect) specSelect.addEventListener('change', render);
     if (deptSelect) deptSelect.addEventListener('change', render);
     if (sortSelect) sortSelect.addEventListener('change', render);
     if (resetBtn) {
       resetBtn.addEventListener('click', function () {
         if (searchInput) searchInput.value = '';
+        if (branchSelect) branchSelect.value = '';
         if (specSelect) specSelect.value = '';
         if (deptSelect) deptSelect.value = '';
         if (sortSelect) sortSelect.value = 'name';
@@ -751,7 +809,6 @@
         return;
       }
       var doc = found;
-      var dept = (global.YL_DEPARTMENTS || []).find(function (d) { return d.id === doc.departmentId; });
 
       var bc = document.getElementById('doctor-breadcrumb-name');
       if (bc) bc.textContent = pick(doc.name, lang);
@@ -766,33 +823,32 @@
 
       container.innerHTML =
         '<div class="card" style="padding:clamp(1.75rem,3.5vw,2.75rem);">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;padding-bottom:1.75rem;border-bottom:1px solid var(--yl-border);margin-bottom:1.75rem;">' +
-            '<div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;">' +
-              '<div class="doctor-card__monogram" style="background:var(--yl-navy);width:88px;height:88px;font-size:1.75rem;">' + pick(doc.initials, lang) + '</div>' +
-              '<div>' +
-                '<span class="badge badge--teal" style="margin-bottom:0.5rem;">' + pick(doc.badge, lang) + '</span>' +
-                '<h2 style="font-size:clamp(1.4rem,2.5vw,1.9rem);">' + pick(doc.name, lang) + '</h2>' +
-                '<p style="color:var(--yl-red);font-weight:700;">' + pick(doc.specialization, lang) + (dept ? ' • ' + pick(dept.name, lang) : '') + '</p>' +
-                '<p style="color:var(--yl-muted-dark);font-size:0.9rem;">' + pick(doc.title, lang) + '</p>' +
-              '</div>' +
-            '</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;">' +
-              '<a class="btn btn--primary" href="appointment.html?doctor=' + encodeURIComponent(doc.id) + '">' + t('doctors.bookWith', lang) + '</a>' +
-              '<a class="btn btn--outline" href="doctors.html">' + t('doctors.backToDir', lang) + '</a>' +
-            '</div>' +
-          '</div>' +
-          '<div class="grid grid-2">' +
-            '<div>' +
-              '<h3 style="margin-bottom:0.75rem;">' + t('doctors.bioTitle', lang) + '</h3>' +
-              '<p style="color:var(--yl-muted-dark);margin-bottom:1.5rem;">' + pick(doc.fullBio, lang) + '</p>' +
-              '<h3 style="margin-bottom:0.5rem;">' + t('doctors.scheduleTitle', lang) + '</h3>' +
-              '<p style="font-weight:700;color:var(--yl-navy);">' + pick(doc.availability, lang) + '</p>' +
-            '</div>' +
-            '<div>' +
-              '<h3 style="margin-bottom:0.75rem;">' + t('doctors.focusTitle', lang) + '</h3>' +
-              '<ul class="package-card__tests">' + focusHtml + '</ul>' +
-            '</div>' +
-          '</div>' +
+        '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.25rem;padding-bottom:1.75rem;border-bottom:1px solid var(--yl-border);margin-bottom:1.75rem;">' +
+        '<div class="doctor-card__monogram" style="background:var(--yl-navy);width:88px;height:88px;font-size:1.75rem;margin-inline:auto;">' + pick(doc.initials, lang) + '</div>' +
+        '<div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:center;margin-bottom:0.65rem;">' +
+        '<span class="badge ' + (doc.branchId === 'alsafia' ? 'badge--red' : 'badge--teal') + '">' + getBranchLabel(doc.branchId, lang) + '</span>' +
+        '<span class="badge badge--teal">' + pick(doc.badge, lang) + '</span>' +
+        '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:0.25rem;color:var(--yl-navy);font-weight:600;font-size:0.95rem;">' + formatTitleLines(pick(doc.title, lang)) + '</div>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;">' +
+        '<a class="btn btn--primary" href="appointment.html?doctor=' + encodeURIComponent(doc.id) + '&branch=' + encodeURIComponent(doc.branchId) + '">' + t('doctors.bookWith', lang) + '</a>' +
+        '<a class="btn btn--outline" href="doctors.html">' + t('doctors.backToDir', lang) + '</a>' +
+        '</div>' +
+        '</div>' +
+        '<div class="grid grid-2">' +
+        '<div>' +
+        '<h3 style="margin-bottom:0.75rem;">' + t('doctors.bioTitle', lang) + '</h3>' +
+        '<p style="color:var(--yl-muted-dark);margin-bottom:1.5rem;">' + pick(doc.fullBio, lang) + '</p>' +
+        '<h3 style="margin-bottom:0.5rem;">' + t('doctors.scheduleTitle', lang) + '</h3>' +
+        '<p style="font-weight:700;color:var(--yl-navy);">' + getBranchLabel(doc.branchId, lang) + ' — ' + pick(doc.availability, lang) + '</p>' +
+        '</div>' +
+        '<div>' +
+        '<h3 style="margin-bottom:0.75rem;">' + t('doctors.focusTitle', lang) + '</h3>' +
+        '<ul class="package-card__tests">' + focusHtml + '</ul>' +
+        '</div>' +
+        '</div>' +
         '</div>';
     }
 

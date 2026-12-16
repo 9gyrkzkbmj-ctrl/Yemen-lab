@@ -345,8 +345,17 @@
 
       var optionsHtml = '';
       if (serviceType === 'consult' && global.YL_DOCTORS) {
-        optionsHtml = global.YL_DOCTORS.map(function (d) {
-          return '<option value="' + d.id + '">' + pick(d.name, lang) + '</option>';
+        var chosenBranch = branchSelect ? branchSelect.value : '';
+        var docs = chosenBranch
+          ? global.YL_DOCTORS.filter(function (d) { return d.branchId === chosenBranch; })
+          : global.YL_DOCTORS;
+        optionsHtml = docs.map(function (d) {
+          var branchTag = !chosenBranch && d.branchId
+            ? ' (' + (d.branchId === 'alsafia'
+                ? (lang === 'ar' ? 'فرع الصافية' : 'Alsafia Branch')
+                : (lang === 'ar' ? 'فرع الزبيري' : 'Al-Zubairi Branch')) + ')'
+            : '';
+          return '<option value="' + d.id + '">' + pick(d.name, lang) + branchTag + '</option>';
         }).join('');
       } else {
         if (global.YL_PACKAGES && global.YL_PACKAGES.length) {
@@ -388,10 +397,29 @@
         }
       });
     }
+    if (branchSelect) {
+      if (params.get('branch') === 'alsafia' || params.get('branch') === 'alzubairi') {
+        branchSelect.value = params.get('branch');
+      } else if (params.get('doctor') && global.YL_DOCTORS) {
+        var preDoc = global.YL_DOCTORS.find(function (d) { return d.id === params.get('doctor'); });
+        if (preDoc && preDoc.branchId) branchSelect.value = preDoc.branchId;
+      }
+      branchSelect.addEventListener('change', populateSelections);
+    }
     if (serviceSelect) {
       if (params.get('type') === 'home') serviceSelect.value = 'home';
       if (params.get('doctor')) serviceSelect.value = 'consult';
       serviceSelect.addEventListener('change', populateSelections);
+    }
+    if (targetSelect) {
+      targetSelect.addEventListener('change', function () {
+        if (serviceSelect && serviceSelect.value === 'consult' && branchSelect && !branchSelect.value && targetSelect.value && global.YL_DOCTORS) {
+          var pickedDoc = global.YL_DOCTORS.find(function (d) { return d.id === targetSelect.value; });
+          if (pickedDoc && pickedDoc.branchId) {
+            branchSelect.value = pickedDoc.branchId;
+          }
+        }
+      });
     }
 
     document.addEventListener('yl:langchange', populateSelections);
